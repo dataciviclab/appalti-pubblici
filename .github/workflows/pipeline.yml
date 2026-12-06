@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
 
 concurrency:
   group: appalti-pubblici-pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -25,6 +30,9 @@ jobs:
     with:
       repo-slug: "appalti_pubblici"
       run-command: "make run-all"
+      detect-paths: "datasets compose"
+      run-batch-command: "toolkit run --batch batch.txt"
+      datasets: ${{ inputs.datasets }}
       sync-pattern: "per-dataset"
       install-extras: "dev,pipeline"
       extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1\nBLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
