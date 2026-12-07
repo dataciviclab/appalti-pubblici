@@ -1,6 +1,6 @@
 {
   "source_id": "anac",
-  "generated_at": "2026-11-30T16:49:55+00:00",
+  "generated_at": "2026-12-07T16:53:28+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,26 +11,28 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "CKAN diretto ANAC (dati.anticorruzione.it, 70 package) — diverso dall'aggregato dati.gov.it monitorato in SO centrale. WAF richiede User-Agent browser. toolkit.extends dichiara 'appalti-pubblici', i dataset.yml usano 'anac'.",
-    "last_probed": "2026-11-30"
+    "last_probed": "2026-12-07"
   },
   "health": {
     "radar_status": "GREEN",
     "http_code": "200",
     "note": null,
     "ssl_fallback": false,
-    "streak": 9
+    "streak": 10
   },
   "inventory": {
     "total_items": 70,
     "active_items": 70,
     "stale_items": 0,
-    "method": null,
-    "captured_at": "2026-11-30T16:49:31+00:00",
+    "method": "package_search",
+    "captured_at": "2026-12-07T16:53:06+00:00",
+    "checked_at": "2026-12-07T16:53:06+00:00",
+    "freshness_basis": "run_time",
     "baseline_value": null,
     "baseline_date": null,
-    "freshness_hours": 0.0,
     "delta": null,
-    "delta_pct": 0.0,
+    "delta_reason": "no_baseline",
+    "delta_pct": null,
     "formats": {
       "CSV,JSON,TTL": 52,
       "JSON": 9,
@@ -38,16 +40,32 @@
       "JSON,CSV,TTL": 2,
       "JSON,CSV": 2,
       "CSV": 1,
-      "TTL,CSV,JSON": 1
+      "TTL,JSON,CSV": 1
     }
   },
   "source_check": {
-    "last_run": "2026-11-30T16:49:55Z",
+    "last_run": "2026-12-07T16:53:28Z",
+    "groups_total": 48,
+    "groups_checked": 48,
+    "groups_probed": 47,
+    "groups_reachable": 47,
+    "groups_unreachable": 0,
+    "groups_not_checked": 1,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "groups_validatable": 47,
+    "coverage_probed_pct": 97.9,
+    "coverage_validatable_pct": 100.0,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 97.9,
     "total_scored": 48,
     "reachable": 47,
     "csv_count": 47,
     "with_csv_schema": 47,
-    "avg_readiness": 8.3,
+    "avg_readiness": 8.4,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "anac/010d0429-7112-4b66-9c76-f43c7b26a1db",
@@ -106,7 +124,6 @@
     "catalog_only": false,
     "probeable_items": 47,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
@@ -115,10 +132,20 @@
       "fonte": "source_check"
     }
   },
+  "operational_verdict": {
+    "label": "STABLE",
+    "score": "stable",
+    "triggers": [
+      "freshness_unknown"
+    ],
+    "next_action": null
+  },
+  "repo": "appalti-pubblici",
+  "catalog_schema_version": 1,
   "datasets_in_use": [
     {
       "slug": "anac_aggiudicatari",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -128,7 +155,7 @@
     },
     {
       "slug": "anac_aggiudicazioni",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -138,7 +165,7 @@
     },
     {
       "slug": "anac_avvio_contratto",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -148,7 +175,7 @@
     },
     {
       "slug": "anac_bandi_gara",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -162,7 +189,7 @@
     },
     {
       "slug": "anac_collaudo",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -172,7 +199,7 @@
     },
     {
       "slug": "anac_cup",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -182,7 +209,7 @@
     },
     {
       "slug": "anac_fine_contratto",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -192,7 +219,7 @@
     },
     {
       "slug": "anac_fonti_finanziamento",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -202,7 +229,7 @@
     },
     {
       "slug": "anac_partecipanti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -212,7 +239,7 @@
     },
     {
       "slug": "anac_quadro_economico",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -222,7 +249,7 @@
     },
     {
       "slug": "anac_sospensioni",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -232,7 +259,7 @@
     },
     {
       "slug": "anac_stati_avanzamento",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -242,7 +269,7 @@
     },
     {
       "slug": "anac_stazioni_appaltanti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -252,7 +279,7 @@
     },
     {
       "slug": "anac_subappalti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -262,7 +289,7 @@
     },
     {
       "slug": "anac_varianti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -271,23 +298,6 @@
       ]
     }
   ],
-  "signals": [
-    {
-      "type": "validated_metrics",
-      "result": "stabile",
-      "detail": "Metriche da validated.parquet."
-    }
-  ],
-  "operational_verdict": {
-    "label": "STABLE",
-    "score": "stable",
-    "triggers": [
-      "all_green"
-    ],
-    "next_action": null
-  },
-  "repo": "appalti-pubblici",
-  "catalog_schema_version": 1,
   "referenced_items": {
     "checked": 16,
     "matched": 16,
