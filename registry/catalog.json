@@ -1,6 +1,6 @@
 {
   "source_id": "anac",
-  "generated_at": "2026-12-07T16:53:28+00:00",
+  "generated_at": "2026-12-14T22:23:24+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,22 +11,22 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "CKAN diretto ANAC (dati.anticorruzione.it, 70 package) — diverso dall'aggregato dati.gov.it monitorato in SO centrale. WAF richiede User-Agent browser. toolkit.extends dichiara 'appalti-pubblici', i dataset.yml usano 'anac'.",
-    "last_probed": "2026-12-07"
+    "last_probed": "2026-12-14"
   },
   "health": {
     "radar_status": "GREEN",
     "http_code": "200",
     "note": null,
     "ssl_fallback": false,
-    "streak": 10
+    "streak": 11
   },
   "inventory": {
     "total_items": 70,
     "active_items": 70,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-07T16:53:06+00:00",
-    "checked_at": "2026-12-07T16:53:06+00:00",
+    "captured_at": "2026-12-14T22:22:53+00:00",
+    "checked_at": "2026-12-14T22:22:53+00:00",
     "freshness_basis": "run_time",
     "baseline_value": null,
     "baseline_date": null,
@@ -44,7 +44,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-07T16:53:28Z",
+    "last_run": "2026-12-14T22:23:24Z",
     "groups_total": 48,
     "groups_checked": 48,
     "groups_probed": 47,
