@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "appalti-pubblici",
   "source_repo": "dataciviclab/appalti-pubblici",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-20",
   "gcs": {
     "clean": "year",
     "prefix": "appalti_pubblici/"
@@ -360,7 +360,7 @@
         "2023": 655125,
         "2024": 1213524,
         "2025": 1453920,
-        "2026": 1071679
+        "2026": 1224313
       },
       "columns": [
         {
@@ -671,10 +671,11 @@
         "anac_bandi_gara__mart_top_stazioni",
         "anac_bandi_gara__mart_esiti_per_procedura",
         "anac_bandi_gara__mart_trend_settore",
-        "anac_bandi_gara__mart_sa_profilo"
+        "anac_bandi_gara__mart_sa_profilo",
+        "anac_bandi_gara__mart_cig"
       ],
       "last_run": {
-        "at": "2026-12-02T01:03:15.489410+00:00",
+        "at": "2026-12-20T11:33:35.680589+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1338,7 +1339,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 1543585
+        "2026": 1580845
       },
       "columns": [
         {
@@ -1409,10 +1410,11 @@
         }
       ],
       "mart_refs": [
-        "anac_stati_avanzamento__mart_sal"
+        "anac_stati_avanzamento__mart_sal",
+        "anac_stati_avanzamento__mart_cig_sal"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:26.766459+00:00",
+        "at": "2026-12-20T11:41:23.620091+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1753,6 +1755,16 @@
       "layout": "glob"
     },
     {
+      "slug": "anac_bandi_gara__mart_cig",
+      "dataset": "anac_bandi_gara",
+      "table": "mart_cig",
+      "layout": "glob",
+      "primary_key": [
+        "cig",
+        "anno_pubblicazione"
+      ]
+    },
+    {
       "slug": "anac_bandi_gara__mart_esiti_per_procedura",
       "dataset": "anac_bandi_gara",
       "table": "mart_esiti_per_procedura",
@@ -1919,6 +1931,18 @@
       "year": 2026
     },
     {
+      "slug": "anac_stati_avanzamento__mart_cig_sal",
+      "dataset": "anac_stati_avanzamento",
+      "table": "mart_cig_sal",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cig",
+        "id_aggiudicazione",
+        "progressivo_sal"
+      ]
+    },
+    {
       "slug": "anac_stati_avanzamento__mart_sal",
       "dataset": "anac_stati_avanzamento",
       "table": "mart_sal",
@@ -1960,6 +1984,224 @@
       "year": 2026
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "anac_aggiudicatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_aggiudicazioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_avvio_contratto",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_bandi_gara",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_collaudo",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_cup",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_fine_contratto",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_sospensioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_stati_avanzamento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_subappalti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_varianti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anac_aggiudicatari",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_aggiudicatari",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_aggiudicazioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_dettaglio",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_avvio_contratto",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_avvio_contratto",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_bandi_gara",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_collaudo",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_collaudo",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_cross",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_panoramica, mart_imprese, mart_ritardi_per_sa, mart_competitivita, mart_esecuzione, mart_ritardi_contratto, mart_collaudo_ritardo, mart_sforamento, mart_chi_paga",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_cup",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_cup",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_fine_contratto",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_fine_contratto, mart_motivi_fine",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_fonti_finanziamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_fonti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_partecipanti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_quadro_economico",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_cig, mart_eventi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_sospensioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sospensioni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_stati_avanzamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sal, mart_cig_sal",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_stazioni_appaltanti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_natura, mart_territorio",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_subappalti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_subappalti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_varianti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_varianti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "anac_cross",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "anac_fonti_finanziamento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    }
+  ],
   "codelists": []
 }
