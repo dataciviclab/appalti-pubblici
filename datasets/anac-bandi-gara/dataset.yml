@@ -104,8 +104,8 @@ mart:
       mart_sa_profilo:
         min_rows: 100
       mart_cig:
-        primary_key: [cig]
-        not_null: [cig]
+        primary_key: [cig, anno_pubblicazione]
+        not_null: [cig, anno_pubblicazione]
         min_rows: 1
 
 validation:
