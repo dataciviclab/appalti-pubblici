@@ -67,11 +67,19 @@ mart:
   tables:
     - name: "mart_sal"
       sql: "sql/mart.sql"
+    # Mart di riuso (contratto cross-repo): dettaglio SAL, grano
+    # (cig, id_aggiudicazione, progressivo_sal).
+    - name: "mart_cig_sal"
+      sql: "sql/mart_cig_sal.sql"
   required_tables:
     - "mart_sal"
   validate:
     table_rules:
       mart_sal:
+        min_rows: 1
+      mart_cig_sal:
+        primary_key: [cig, id_aggiudicazione, progressivo_sal]
+        not_null: [cig, id_aggiudicazione]
         min_rows: 1
 
 validation:

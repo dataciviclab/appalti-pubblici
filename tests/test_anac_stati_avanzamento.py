@@ -11,10 +11,12 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CLEAN_SQL = REPO_ROOT / "datasets" / "anac-stati-avanzamento" / "sql" / "clean.sql"
 MART_SQL = REPO_ROOT / "datasets" / "anac-stati-avanzamento" / "sql" / "mart.sql"
+MART_RIUSO_SQL = REPO_ROOT / "datasets" / "anac-stati-avanzamento" / "sql" / "mart_cig_sal.sql"
 
 MACRO_SQL = """
 CREATE OR REPLACE MACRO safe_date(val) AS
@@ -144,3 +146,30 @@ def test_mart_sal_non_gonfia_i_cumulativi() -> None:
         """
     ).fetchone()[0]
     assert grezzo == 3195.0, "la somma grezza gonfia il 2024: il mart non deve usarla"
+
+
+@pytest.mark.contract
+def test_mart_riuso_contratto_colonne_e_nessun_filtro() -> None:
+    """mart_cig_sal è un contratto cross-repo: colonne stabili, grano SAL.
+
+    Il mart di riuso non aggrega e non filtra: righe del clean = righe del mart.
+    """
+    con = _conn()
+    con.execute(f"CREATE VIEW mart_cig_sal AS {MART_RIUSO_SQL.read_text(encoding='utf-8')}")
+
+    colonne = [r[0] for r in con.execute("DESCRIBE SELECT * FROM mart_cig_sal").fetchall()]
+    assert colonne == [
+        "cig",
+        "id_aggiudicazione",
+        "progressivo_sal",
+        "data_emissione_sal",
+        "importo_sal",
+        "importo_quota",
+        "flag_ritardo",
+        "n_giorni_scostamento",
+        "tipo_serie",
+    ]
+
+    n_clean = con.execute("SELECT count(*) FROM clean_input").fetchone()[0]
+    n_mart = con.execute("SELECT count(*) FROM mart_cig_sal").fetchone()[0]
+    assert n_mart == n_clean

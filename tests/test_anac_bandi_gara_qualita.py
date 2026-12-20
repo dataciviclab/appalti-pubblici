@@ -171,3 +171,62 @@ def test_mart_esclude_e_dichiara_gli_importi_sospetti() -> None:
     ).fetchone()
 
     assert riga == (2024, 1_800_000.0, 2, 9_400_334_903.0 + 1_623_651.0)
+
+
+MART_CIG_SQL = DATASET_DIR / "sql" / "mart_cig.sql"
+
+
+@pytest.mark.contract
+def test_mart_cig_grano_cross_anno_flag_e_colonne() -> None:
+    """mart_cig è un contratto cross-repo.
+
+    Il clean è unico per CIG dentro l'anno, non cross-anno: la chiave del mart
+    è (cig, anno_pubblicazione). Con layout glob i consumer leggono tutti gli
+    anni, quindi la PK si verifica su un CIG ripetuto in due anni.
+    """
+    con = duckdb.connect()
+    con.execute(
+        """
+        CREATE TABLE clean_input AS SELECT * FROM (VALUES
+            ('CIG_X', 2024, 100.0, false),
+            ('CIG_X', 2025, 100.0, false),
+            ('CIG_Y', 2024, 9400334903.0, true)
+        ) AS t(cig, anno_pubblicazione, importo_lotto, flag_importo_sospetto)
+        """
+    )
+    for colonna in [
+        "cf_amministrazione_appaltante",
+        "denominazione_amministrazione_appaltante",
+        "provincia",
+        "sezione_regionale",
+        "stato",
+        "TIPO_APPALTO_RISERVATO",
+        "flag_pnrr",
+    ]:
+        con.execute(f"ALTER TABLE clean_input ADD COLUMN {colonna} VARCHAR")
+    con.execute("CREATE VIEW mart_cig AS " + MART_CIG_SQL.read_text(encoding="utf-8"))
+
+    colonne = [r[0] for r in con.execute("DESCRIBE SELECT * FROM mart_cig").fetchall()]
+    assert colonne == [
+        "cig",
+        "anno_pubblicazione",
+        "cf_amministrazione_appaltante",
+        "denominazione_amministrazione_appaltante",
+        "provincia",
+        "regione",
+        "importo_lotto",
+        "flag_importo_sospetto",
+        "stato",
+        "tipo_appalto_riservato",
+        "flag_pnrr",
+    ]
+
+    n_righe, n_pk = con.execute(
+        "SELECT count(*), count(DISTINCT (cig, anno_pubblicazione)) FROM mart_cig"
+    ).fetchone()
+    assert (n_righe, n_pk) == (3, 3)
+
+    # l'importo sospetto resta riconoscibile nel mart
+    assert con.execute(
+        "SELECT flag_importo_sospetto FROM mart_cig WHERE cig = 'CIG_Y'"
+    ).fetchone() == (True,)
