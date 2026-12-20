@@ -89,6 +89,10 @@ mart:
       sql: "sql/mart_trend_settore.sql"
     - name: "mart_sa_profilo"
       sql: "sql/mart_sa_profilo.sql"
+    # Mart di riuso (contratto cross-repo): 1 riga per CIG, colonne stabili.
+    # I consumer lo leggono via support layer: mart + table: mart_cig.
+    - name: "mart_cig"
+      sql: "sql/mart_cig.sql"
   required_tables:
     - "mart_annuale"
     - "mart_trend_pnrr"
@@ -99,6 +103,10 @@ mart:
         min_rows: 10
       mart_sa_profilo:
         min_rows: 100
+      mart_cig:
+        primary_key: [cig]
+        not_null: [cig]
+        min_rows: 1
 
 validation:
   fail_on_error: true
