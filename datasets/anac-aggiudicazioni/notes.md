@@ -129,3 +129,21 @@ versione del delta (regola ANAC), non quella del full.
   sono confrontabili solo **fino al 2023**. Non è correggibile a valle: è la
   fonte che ha smesso di pubblicare i due campi distinti.
 - 69% dei record senza criterio di aggiudicazione (NULL)
+
+## Flag semantica importo (issue #40)
+
+`mart_dettaglio` e `mart_annuale` espongono `flag_importo_confrontabile`:
+`TRUE` per `data_aggiudicazione_definitiva` fino al 2023, `FALSE` dal 2024. Il
+valore di `importo_aggiudicazione` resta quello pubblicato da ANAC; il flag
+serve a filtrare prezzi e ribassi, che dal 2024 non sono confrontabili con la
+serie storica. La semantica dal 2024 è **non confermata dalla fonte**: la
+richiesta di chiarimento è la issue #40. Stessa regola in `anac_cross`:
+`mart_competitivita` calcola `ribasso_medio` solo su aggiudicazioni fino al
+2023 (altrimenti `NULL`) con `flag_ribasso_confrontabile`, e `mart_sforamento`
+espone `flag_importo_confrontabile` per CIG/aggiudicazione.
+
+Su gare a lotto unico, rimisurato il 2026-12-21 sui clean locali:
+`importo_aggiudicazione` identico alla base (±1%) passa dal 41-61% del
+2011-2023 al 92,9% (2024), 93,0% (2025), 94,6% (2026); ribasso > 0 dal ~40% al
+4,5-5,4%. La differenza rispetto ai valori in tabella (96,5-98,3%) dipende dal
+join/filtro sui lotti usato nella misura.

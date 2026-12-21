@@ -38,6 +38,8 @@ proprio.
   copre solo 1800-2100) e restano avvisi dell'audit.
 - `anac_aggiudicazioni.importo_aggiudicazione` dal 2024 è quasi sempre uguale
   alla base d'asta (issue #40): prezzi e ribassi recenti non sono confrontabili
-  con il pre-2024.
+  con il pre-2024. `mart_competitivita.ribasso_medio` usa solo aggiudicazioni
+  fino al 2023 (altrimenti `NULL`, con `flag_ribasso_confrontabile`) e
+  `mart_sforamento` espone `flag_importo_confrontabile`.
 - `mart_panoramica` e `mart_chi_paga` leggono i clean dei support, non i mart
   dei singoli dataset.

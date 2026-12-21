@@ -128,9 +128,9 @@ mart:
         not_null: [sa, settore]
         min_rows: 100
       mart_competitivita:
-        required_columns: [anno, regione, n_bandi, n_cig, importo_totale, n_aggiudicati, importo_aggiudicati, offerenti_medi, ribasso_medio, tasso_aggiudicazione_pct]
+        required_columns: [anno, regione, n_bandi, n_cig, importo_totale, n_aggiudicati, importo_aggiudicati, offerenti_medi, ribasso_medio, tasso_aggiudicazione_pct, flag_ribasso_confrontabile]
         primary_key: [anno, regione]
-        not_null: [anno, regione]
+        not_null: [anno, regione, flag_ribasso_confrontabile]
         min_rows: 100
       mart_esecuzione:
         required_columns: [anno, regione, settore, n_contratti, n_con_stipula, n_con_inizio, n_con_ultimazione, giorni_medi_aggiudicazione_stipula, giorni_medi_stipula_inizio, giorni_medi_scostamento_termine, n_in_ritardo, quota_in_ritardo_pct, giorni_medi_sospensione, varianti_medie]
@@ -148,9 +148,9 @@ mart:
         not_null: [anno, settore]
         min_rows: 10
       mart_sforamento:
-        required_columns: [cig, id_aggiudicazione, anno, regione, settore, sa, importo_base, importo_consuntivo, sforamento, sforamento_pct, base_scontata, sforamento_scontato, sforamento_scontato_pct, importo_aggiudicato, ribasso_pct, n_varianti, motivi, plausibile, motivo_esclusione, doppio_esatto]
+        required_columns: [cig, id_aggiudicazione, anno, regione, settore, sa, importo_base, importo_consuntivo, sforamento, sforamento_pct, base_scontata, sforamento_scontato, sforamento_scontato_pct, importo_aggiudicato, ribasso_pct, n_varianti, motivi, plausibile, motivo_esclusione, doppio_esatto, flag_importo_confrontabile]
         primary_key: [cig, id_aggiudicazione]
-        not_null: [cig, id_aggiudicazione]
+        not_null: [cig, id_aggiudicazione, flag_importo_confrontabile]
         min_rows: 10
       mart_chi_paga:
         required_columns: [anno, regione, settore, natura_sa, n_contratti, n_esclusi_importo_sospetto, n_con_fonte, quota_con_fonte_pct, importo_contrattuale_mld, importo_finanziato_mld, rapporto_finanziato_contratto, fin_bilancio_sa_mld, fin_bilancio_amministrazione_mld, fin_ue_mld, fin_altro_pubblico_mld, fin_mutuo_mld, fin_privati_mld, fin_altro_mld]

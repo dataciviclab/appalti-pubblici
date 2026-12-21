@@ -19,7 +19,10 @@ SELECT
     SUM(numero_offerte_ammesse) AS offerte_ammesse_totale,
     SUM(numero_offerte_escluse) AS offerte_escluse_totale,
     AVG(num_imprese_offerenti) AS imprese_offerenti_medie,
-    AVG(num_imprese_invitate) AS imprese_invitate_medie
+    AVG(num_imprese_invitate) AS imprese_invitate_medie,
+    -- Dal 2024 importo_aggiudicazione coincide quasi sempre con la base d'asta:
+    -- il flag isola gli anni in cui e' confrontabile come prezzo (issue #40).
+    COALESCE(year(data_aggiudicazione_definitiva) <= 2023, FALSE) AS flag_importo_confrontabile
 FROM clean_input
 WHERE data_aggiudicazione_definitiva IS NOT NULL
   AND year(data_aggiudicazione_definitiva) BETWEEN 2005 AND 2026
@@ -30,4 +33,5 @@ GROUP BY
     criterio_aggiudicazione,
     flag_subappalto,
     asta_elettronica,
-    CASE WHEN importo_aggiudicazione > 0 THEN TRUE ELSE FALSE END
+    CASE WHEN importo_aggiudicazione > 0 THEN TRUE ELSE FALSE END,
+    year(data_aggiudicazione_definitiva) <= 2023

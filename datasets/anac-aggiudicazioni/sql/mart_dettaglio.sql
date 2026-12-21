@@ -14,6 +14,9 @@ SELECT
     num_imprese_invitate,
     flag_subappalto,
     asta_elettronica,
-    cod_esito
+    cod_esito,
+    -- Dal 2024 importo_aggiudicazione coincide quasi sempre con la base d'asta:
+    -- TRUE solo per gli anni in cui il campo e' confrontabile come prezzo (issue #40).
+    COALESCE(year(data_aggiudicazione_definitiva) <= 2023, FALSE) AS flag_importo_confrontabile
 FROM clean_input
 WHERE cig IS NOT NULL

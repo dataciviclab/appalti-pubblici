@@ -34,6 +34,13 @@ li trasforma in mart analitici e li rende interrogabili via dashboard Streamlit.
 > **58,5% del 2007**: nella serie lunga ci sono anni in cui il totale è dominato
 > dalle esclusioni. Difetti della fonte e dettagli: `datasets/anac-bandi-gara/notes.md`.
 
+> **Nota aggiudicazioni**: dal 2024 `importo_aggiudicazione` coincide quasi
+> sempre con la base d'asta (92,9-94,6% delle gare a lotto unico contro il
+> 41-61% del 2011-2023; issue #40): prezzi e ribassi sono confrontabili solo
+> fino al 2023. I mart espongono `flag_importo_confrontabile` (e
+> `flag_ribasso_confrontabile` in `mart_competitivita`); la semantica dal 2024
+> non è ancora confermata da ANAC.
+
 > **Nota copertura**: la serie parte dal 2007, ma il perimetro cambia due volte.
 > **2010-2014** e **2024-2025** includono molti affidamenti sotto soglia (mediana
 > per lotto €1,5k-16,8k contro €37k-74k del 2015-2023). La finestra confrontabile

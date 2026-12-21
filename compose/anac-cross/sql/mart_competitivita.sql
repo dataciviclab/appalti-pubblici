@@ -21,7 +21,8 @@ agg AS (
         cig,
         num_imprese_offerenti,
         importo_aggiudicazione,
-        ribasso_aggiudicazione
+        ribasso_aggiudicazione,
+        year(data_aggiudicazione_definitiva) AS anno_aggiudicazione
     FROM read_parquet('{support.aggiudicazioni.clean}')
     WHERE importo_aggiudicazione > 0
       AND importo_aggiudicazione < 100000000000
@@ -35,9 +36,15 @@ SELECT
     SUM(CASE WHEN b.esito = 'AGGIUDICATA' THEN 1 ELSE 0 END) AS n_aggiudicati,
     ROUND(SUM(CASE WHEN b.esito = 'AGGIUDICATA' THEN b.importo_lotto ELSE 0 END), 0) AS importo_aggiudicati,
     ROUND(AVG(a.num_imprese_offerenti), 1) AS offerenti_medi,
-    ROUND(AVG(a.ribasso_aggiudicazione), 2) AS ribasso_medio,
+    -- Il ribasso e' confrontabile solo con aggiudicazioni fino al 2023:
+    -- dal 2024 importo_aggiudicazione e' quasi sempre la base d'asta (issue #40).
+    ROUND(AVG(a.ribasso_aggiudicazione) FILTER (WHERE a.anno_aggiudicazione <= 2023), 2)
+        AS ribasso_medio,
     ROUND(SUM(CASE WHEN b.esito = 'AGGIUDICATA' THEN 1 ELSE 0 END) * 100.0
-        / NULLIF(COUNT(*), 0), 1) AS tasso_aggiudicazione_pct
+        / NULLIF(COUNT(*), 0), 1) AS tasso_aggiudicazione_pct,
+    (b.anno <= 2023
+     AND COALESCE(MAX(CASE WHEN a.anno_aggiudicazione > 2023 THEN 1 ELSE 0 END), 0) = 0)
+        AS flag_ribasso_confrontabile
 FROM bandi b
 LEFT JOIN agg a ON b.cig = a.cig
 GROUP BY b.anno, b.regione

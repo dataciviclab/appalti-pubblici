@@ -66,7 +66,12 @@ WITH qe AS (
 agg AS (
     -- Per (cig, id_aggiudicazione): sommare per CIG e attaccare il totale a
     -- ogni riga sbaglia il confronto sui CIG con piu' aggiudicazioni.
-    SELECT cig, id_aggiudicazione, sum(importo_aggiudicazione) AS importo_aggiudicato
+    SELECT
+        cig,
+        id_aggiudicazione,
+        sum(importo_aggiudicazione) AS importo_aggiudicato,
+        COALESCE(max(year(data_aggiudicazione_definitiva)) <= 2023, FALSE)
+            AS flag_importo_confrontabile
     FROM read_parquet('{support.aggiudicazioni.clean}')
     GROUP BY cig, id_aggiudicazione
 ),
@@ -111,6 +116,7 @@ base AS (
         q.importo_base,
         q.importo_finale AS importo_consuntivo,
         a.importo_aggiudicato,
+        COALESCE(a.flag_importo_confrontabile, FALSE) AS flag_importo_confrontabile,
         r.ribasso_pct,
         COALESCE(v.n_varianti_totali, 0) AS n_varianti,
         v.motivi,
@@ -161,6 +167,7 @@ SELECT
     motivi,
     motivo_esclusione IS NULL AS plausibile,
     motivo_esclusione,
-    doppio_esatto
+    doppio_esatto,
+    flag_importo_confrontabile
 FROM base
 ORDER BY sforamento DESC
