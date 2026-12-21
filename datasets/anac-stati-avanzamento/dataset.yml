@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_stati_avanzamento"
+  description: "Stati di avanzamento dei lavori (SAL) ANAC: importi dei SAL, quote e flag di ritardo per CIG e aggiudicazione."
   source_id: "anac"
   tags: [appalti, anac, stati, avanzamento]
   category: appalti
@@ -76,12 +77,15 @@ mart:
   validate:
     table_rules:
       mart_sal:
+        required_columns: [anno, flag_ritardo, n_sal, n_cig, importo_totale, n_serie_anomale, scostamento_medio_giorni]
+        primary_key: [anno, flag_ritardo]
+        not_null: [anno, flag_ritardo]
         min_rows: 1
       mart_cig_sal:
+        required_columns: [cig, id_aggiudicazione, progressivo_sal, data_emissione_sal, importo_sal, importo_quota, flag_ritardo, n_giorni_scostamento, tipo_serie]
         primary_key: [cig, id_aggiudicazione, progressivo_sal]
-        not_null: [cig, id_aggiudicazione]
+        not_null: [cig, id_aggiudicazione, progressivo_sal]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

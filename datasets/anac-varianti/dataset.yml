@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_varianti"
+  description: "Varianti contrattuali ANAC: motivi, date di approvazione e proroghe per CIG e aggiudicazione."
   source_id: "anac"
   tags: [appalti, anac, varianti, modifiche, esecuzione]
   category: appalti
@@ -71,8 +72,10 @@ mart:
   validate:
     table_rules:
       mart_varianti:
+        required_columns: [anno, motivo_variante, n_varianti, n_varianti_distinte, n_cig, n_cig_con_proroga, quota_con_proroga_pct]
+        primary_key: [anno, motivo_variante]
+        not_null: [anno]
         min_rows: 10
-
 validation:
   fail_on_error: true
 

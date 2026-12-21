@@ -44,3 +44,11 @@ Join via `codice_fiscale` per incrociare chi partecipa e chi vince.
 - `ruolo` spesso nullo (dal delta osservato, la colonna era vuota)
 - Full dump non rigenerato frequentemente (2023 + delta cumulativi)
 - 1,7 partecipanti/CIG di media — valori più alti possibile per gare con molte offerte
+
+## Chiave clean
+
+Nessuna `primary_key` dichiarata: la chiave naturale (`cig`, `codice_fiscale`,
+`ruolo`, ...) contiene colonne nullable (`ruolo` manca in ~2,4M righe) e
+coppie `(cig, codice_fiscale, ruolo)` duplicate (1.898 gruppi); l'unicità
+esiste solo includendo anche `tipo_soggetto` e `denominazione`, a loro volta
+nullable. La validazione dichiara `cig` not-null e controlla le righe.

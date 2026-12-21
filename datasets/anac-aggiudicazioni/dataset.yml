@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_aggiudicazioni"
+  description: "Esiti e importi delle aggiudicazioni ANAC: data, esito, criterio, importo, ribasso, offerte e imprese. Dal 2024 l'importo coincide spesso con la base d'asta (vedi issue #40)."
   source_id: "anac"
   tags: [appalti, anac, aggiudicazioni]
   category: appalti
@@ -75,10 +76,15 @@ mart:
   validate:
     table_rules:
       mart_annuale:
+        required_columns: [anno_aggiudicazione, mese_aggiudicazione, esito, criterio_aggiudicazione, flag_subappalto, asta_elettronica, flag_importo_positivo, n_aggiudicazioni, n_cig_distinti, n_id_aggiudicazione_distinti, importo_totale, importo_medio, importo_mediano, importo_massimo, importo_minimo, ribasso_medio, ribasso_mediano, offerte_ammesse_totale, offerte_escluse_totale, imprese_offerenti_medie, imprese_invitate_medie]
+        primary_key: [anno_aggiudicazione, mese_aggiudicazione, esito, criterio_aggiudicazione, flag_subappalto, asta_elettronica, flag_importo_positivo]
+        not_null: [anno_aggiudicazione, mese_aggiudicazione, esito, flag_subappalto, asta_elettronica, flag_importo_positivo]
         min_rows: 100
       mart_dettaglio:
+        required_columns: [cig, id_aggiudicazione, data_aggiudicazione_definitiva, data_comunicazione_esito, esito, criterio_aggiudicazione, importo_aggiudicazione, ribasso_aggiudicazione, numero_offerte_ammesse, numero_offerte_escluse, num_imprese_offerenti, num_imprese_invitate, flag_subappalto, asta_elettronica, cod_esito]
+        primary_key: [cig, id_aggiudicazione]
+        not_null: [cig, id_aggiudicazione]
         min_rows: 100000
-
 validation:
   fail_on_error: true
 

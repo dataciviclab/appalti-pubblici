@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_bandi_gara"
+  description: "Bandi di gara e lotti pubblicati su ANAC (BandiCIG), 2007-2026: importi, stazione appaltante, procedura, esito, settore e flag PNRR; una riga per CIG e anno di pubblicazione."
   source_id: "anac"
   tags: [appalti, anac, bandi, gara]
   category: appalti
@@ -99,15 +100,41 @@ mart:
     - "mart_sa_profilo"
   validate:
     table_rules:
+      mart_annuale:
+        required_columns: [anno, n_lotti, n_cig, n_stazioni_appaltanti, n_settori, importo_totale, importo_medio, importo_mediano, n_importi_sospetti, importo_sospetti, n_pnrr, importo_pnrr, n_aggiudicati, n_non_aggiudicati, importo_aggiudicati]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 1
       mart_trend_pnrr:
+        required_columns: [anno_pubblicazione, sezione_regionale, oggetto_principale_contratto, flag_pnrr, n_lotti, n_bandi, n_stazioni, importo_totale, importo_medio, quota_pct_settore]
+        primary_key: [anno_pubblicazione, sezione_regionale, oggetto_principale_contratto, flag_pnrr]
+        not_null: [anno_pubblicazione, sezione_regionale, flag_pnrr]
         min_rows: 10
+      mart_top_stazioni:
+        required_columns: [anno, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante, regione, n_gare, n_lotti, lotti_medi_per_gara, importo_totale, importo_medio, rank_per_anno]
+        primary_key: [anno, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante, regione]
+        not_null: [anno, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante]
+        min_rows: 1
+      mart_esiti_per_procedura:
+        required_columns: [anno, regione, settore, tipo_scelta_contraente, macro_esito, n_lotti, importo_totale, quota_pct]
+        primary_key: [anno, regione, settore, tipo_scelta_contraente, macro_esito]
+        not_null: [anno, regione, tipo_scelta_contraente, macro_esito]
+        min_rows: 1
+      mart_trend_settore:
+        required_columns: [anno, regione, settore, n_lotti, importo_totale, var_pct_anno_prec, quota_pct_su_regione]
+        primary_key: [anno, regione, settore]
+        not_null: [anno, regione]
+        min_rows: 1
       mart_sa_profilo:
+        required_columns: [cf_sa, denominazione_sa, regione, n_bandi, n_cig, importo_totale, importo_mediano, n_settori, anno_primo, ultimo_anno, n_pnrr, importo_pnrr]
+        primary_key: [cf_sa]
+        not_null: [cf_sa]
         min_rows: 100
       mart_cig:
+        required_columns: [cig, anno_pubblicazione, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante, provincia, regione, importo_lotto, flag_importo_sospetto, stato, tipo_appalto_riservato, flag_pnrr]
         primary_key: [cig, anno_pubblicazione]
         not_null: [cig, anno_pubblicazione]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

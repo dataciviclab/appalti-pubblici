@@ -95,4 +95,7 @@ non la singola gara.
 
 `mart_fonti` — formato lungo: `cig`, `id_aggiudicazione`, `fonte`, `importo`,
 più `fonte_prevalente` e `n_fonti` dal clean. Solo voci > 0 e importi non
-sospetti.
+sospetti. **Nessuna `primary_key` dichiarata**: quando `id_aggiudicazione` è
+NULL (dichiarazioni a livello di CIG, 490.703 righe nel mart corrente) la stessa
+coppia `(cig, fonte)` può avere più righe distinte (735 gruppi), perché il clean
+deduplica per riga intera in quel caso.

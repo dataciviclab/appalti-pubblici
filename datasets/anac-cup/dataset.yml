@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_cup"
+  description: "Associazione CIG-CUP: per ogni CUP i CIG collegati, con il numero di CIG distinti."
   source_id: "anac"
   tags: [appalti, anac, cup]
   category: appalti
@@ -63,10 +64,10 @@ mart:
   validate:
     table_rules:
       mart_cup:
-        primary_key:
-          - "cup"
+        required_columns: [cup, n_cig, n_cig_distinti]
+        primary_key: [cup]
+        not_null: [cup]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

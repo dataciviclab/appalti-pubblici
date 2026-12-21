@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_aggiudicatari"
+  description: "Imprese e soggetti aggiudicatari delle gare ANAC: per CIG e aggiudicazione, ruolo (mandataria, mandante, consorziata, ...), denominazione e codice fiscale."
   source_id: "anac"
   tags: [appalti, anac, aggiudicatari]
   category: appalti
@@ -74,8 +75,10 @@ mart:
   validate:
     table_rules:
       mart_top_aggiudicatari:
+        required_columns: [codice_fiscale, denominazione, tipo_soggetto, ruolo, n_cig, n_aggiudicazioni, n_record]
+        primary_key: [codice_fiscale, denominazione, tipo_soggetto, ruolo]
+        not_null: [codice_fiscale]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

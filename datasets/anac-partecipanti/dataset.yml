@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_partecipanti"
+  description: "Imprese e operatori partecipanti alle gare ANAC: per CIG, ruolo, codice fiscale, denominazione e tipo soggetto."
   source_id: "anac"
   tags: [appalti, anac, partecipanti]
   category: appalti
@@ -68,8 +69,10 @@ mart:
   validate:
     table_rules:
       mart_top_partecipanti:
+        required_columns: [codice_fiscale, denominazione, tipo_soggetto, ruolo, n_cig, n_record]
+        primary_key: [codice_fiscale, denominazione, tipo_soggetto, ruolo]
+        not_null: [codice_fiscale]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

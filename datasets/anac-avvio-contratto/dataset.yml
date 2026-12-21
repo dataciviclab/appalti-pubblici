@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_avvio_contratto"
+  description: "Avvio dell'esecuzione dei contratti ANAC: date di stipula, inizio effettiva e termine contrattuale per CIG e aggiudicazione."
   source_id: "anac"
   tags: [appalti, anac, avvio, contratto, esecuzione]
   category: appalti
@@ -68,8 +69,10 @@ mart:
   validate:
     table_rules:
       mart_avvio_contratto:
+        required_columns: [anno, n_contratti, n_cig, n_con_inizio, n_con_termine, giorni_medi_stipula_inizio, giorni_medi_durata_contrattuale, quota_consegna_sotto_riserva_pct, quota_consegna_frazionata_pct]
+        primary_key: [anno]
+        not_null: [anno]
         min_rows: 10
-
 validation:
   fail_on_error: true
 

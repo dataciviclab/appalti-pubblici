@@ -1,0 +1,43 @@
+# Note tecniche — anac-cross
+
+Compose **mart-only** sull'ecosistema ANAC: mette insieme bandi, aggiudicazioni,
+esecuzione, anagrafica SA, quadro economico e fonti di finanziamento dei 15
+dataset `anac-*` dello stesso repo.
+
+## Support
+
+I support `type: dataset` leggono l'`out/` del run corrente (clean o mart a
+seconda del mart); `years: [2007..2026]` per i bandi, `2026` per gli snapshot.
+I mart sono derivati dai support dichiarati in `dataset.yml`: niente raw/clean
+proprio.
+
+## Mart (9)
+
+- `mart_panoramica` — KPI per anno × settore × regione (bandi attivi, senza
+  importi sospetti).
+- `mart_imprese` — profilo impresa per codice fiscale (aggiudicatari,
+  partecipanti, subappalti, ruolo prevalente).
+- `mart_ritardi_per_sa` — SAL in ritardo per stazione appaltante × settore ×
+  regione.
+- `mart_competitivita` — bandi vs aggiudicazioni per anno × regione.
+- `mart_esecuzione` — tempi e ritardi di esecuzione per anno × regione ×
+  settore.
+- `mart_ritardi_contratto` — ritardi contrattuali per SA × settore × regione.
+- `mart_collaudo_ritardo` — opere ultimate e copertura dei collaudi.
+- `mart_sforamento` — scostamento base/consuntivo per CIG e aggiudicazione
+  (682.233 righe; `plausibile`, `motivo_esclusione`, `doppio_esatto`).
+- `mart_chi_paga` — rapporto finanziato/contratto e composizione delle fonti per
+  anno × regione × settore × natura SA.
+
+## Caveat
+
+- Il perimetro dei bandi cambia nel tempo (2010-2014 e 2024-2025 includono
+  affidamenti sotto soglia): la finestra confrontabile è 2015-2023.
+- Gli importi `flag_importo_sospetto` sono esclusi dalle aggregazioni dei bandi;
+  le date con anno > 2026 non vengono filtrate automaticamente (`safe_date`
+  copre solo 1800-2100) e restano avvisi dell'audit.
+- `anac_aggiudicazioni.importo_aggiudicazione` dal 2024 è quasi sempre uguale
+  alla base d'asta (issue #40): prezzi e ribassi recenti non sono confrontabili
+  con il pre-2024.
+- `mart_panoramica` e `mart_chi_paga` leggono i clean dei support, non i mart
+  dei singoli dataset.

@@ -43,12 +43,12 @@ li trasforma in mart analitici e li rende interrogabili via dashboard Streamlit.
 
 | Dataset | Cosa contiene | Anni | Mart |
 |---|---|---|---|
-| `anac-bandi-gara` | Bandi di gara e lotti (CIG) | 2007-2026 | 6 |
+| `anac-bandi-gara` | Bandi di gara e lotti (CIG) | 2007-2026 | 7 |
 | `anac-aggiudicazioni` | Esiti e importi delle aggiudicazioni | 2005-2026 | 2 |
 | `anac-aggiudicatari` | Imprese aggiudicatarie | 2005-2026 | 1 |
 | `anac-partecipanti` | Imprese partecipanti alle gare | 2005-2026 | 1 |
 | `anac-subappalti` | Subappalti | 2005-2026 | 1 |
-| `anac-stati-avanzamento` | Stati di avanzamento (SAL) | 2008-2026 | 1 |
+| `anac-stati-avanzamento` | Stati di avanzamento (SAL) | 2008-2026 | 2 |
 | `anac-collaudo` | Collaudo dei lavori | 2005-2026 | 1 |
 | `anac-cup` | CUP associati ai CIG | 2005-2026 | 1 |
 | `anac-avvio-contratto` | Date di avvio esecuzione | 2000-2026 | 1 |
@@ -58,15 +58,15 @@ li trasforma in mart analitici e li rende interrogabili via dashboard Streamlit.
 | `anac-stazioni-appaltanti` | Anagrafica SA (natura giuridica, AUSA, territorio) | 2026 | 2 |
 | `anac-quadro-economico` | Importi per CIG: base d'asta, varianti, consuntivo | 2026 | 2 |
 | `anac-fonti-finanziamento` | Come è finanziato ogni CIG (bilancio SA, UE, Stato, mutuo, privati) | 2026 | 1 |
-| `compose/anac-cross` | Viste incrociate (bandi × aggiudicazioni × esecuzione) | 2026 | 8 |
+| `compose/anac-cross` | Viste incrociate (bandi × aggiudicazioni × esecuzione) | 2026 | 9 |
 
-### Mart analitici (33 totali)
+### Mart analitici (35 totali)
 
-**Bandi** (6): mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo
+**Bandi** (7): mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig
 
 **Aggiudicazioni** (2): mart_annuale, mart_dettaglio
 
-**Support** (4): mart_top_aggiudicatari, mart_top_partecipanti, mart_top_subappalti, mart_sal
+**Support** (5): mart_top_aggiudicatari, mart_top_partecipanti, mart_top_subappalti, mart_sal, mart_cig_sal
 
 **Esecuzione** (5): mart_avvio_contratto, mart_fine_contratto, mart_motivi_fine, mart_sospensioni, mart_varianti
 
@@ -118,16 +118,14 @@ python -m pytest tests/
 
 # Quadratura: chiavi (entro e fra le partizioni), date, schema per anno, freschezza
 python scripts/audit_datasets.py
-# oggi esce 1 su anac_bandi_gara: deriva di schema nota tra partizioni anno
-# (CF_SA_DELEGANTE, COD_MOTIVO_CANCELLAZIONE, codici del 2026) — dettaglio e
-# fix previsto in datasets/anac-bandi-gara/notes.md
+# oggi esce 0: restano avvisi (6 CIG cross-anno sui bandi, date > 2026)
 ```
 
 ## Struttura
 
 ```
 appalti-pubblici/
-├── datasets/                   # 12 dataset singoli (toolkit pipeline)
+├── datasets/                   # 15 dataset singoli (toolkit pipeline)
 │   ├── anac-bandi-gara/
 │   ├── anac-aggiudicazioni/
 │   ├── anac-aggiudicatari/
@@ -139,9 +137,12 @@ appalti-pubblici/
 │   ├── anac-avvio-contratto/
 │   ├── anac-fine-contratto/
 │   ├── anac-sospensioni/
-│   └── anac-varianti/
+│   ├── anac-varianti/
+│   ├── anac-stazioni-appaltanti/
+│   ├── anac-quadro-economico/
+│   └── anac-fonti-finanziamento/
 ├── compose/
-│   └── anac-cross/             # cross-dataset (CIG snapshot unificato)
+│   └── anac-cross/             # 9 viste incrociate (bandi × aggiudicazioni × esecuzione)
 ├── dashboard/                  # Streamlit (3 livelli, 8 pagine)
 ├── out/                        # output pipeline (raw/clean/mart)
 ├── registry/                   # artifact catalog
@@ -152,7 +153,7 @@ appalti-pubblici/
 
 ## CI/CD
 
-- **check.yml**: Valida i config YAML su ogni PR/push
+- **check.yml**: Valida i config YAML e i test Python su ogni PR/push
 - **pipeline.yml**: Esegue le pipeline, sync GCS, aggiorna registry
 
 ## Perché fidarsi
