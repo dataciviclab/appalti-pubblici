@@ -33,7 +33,7 @@ SELECT
     tipo_scelta_contraente,
     macro_esito,
     COUNT(*) AS n_lotti,
-    ROUND(SUM(importo_lotto), 0) AS importo_totale,
+    ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_totale,
     ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (PARTITION BY anno, regione, tipo_scelta_contraente), 2) AS quota_pct
 FROM base
 GROUP BY anno, regione, settore, tipo_scelta_contraente, macro_esito

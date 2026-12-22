@@ -24,5 +24,6 @@ SELECT
     flag_importo_sospetto,
     stato,
     TIPO_APPALTO_RISERVATO AS tipo_appalto_riservato,
-    flag_pnrr
+    flag_pnrr,
+    COALESCE(importo_lotto < 0, FALSE) AS flag_importo_negativo
 FROM clean_input

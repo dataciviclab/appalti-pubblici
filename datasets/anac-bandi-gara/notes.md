@@ -125,6 +125,14 @@ Nota: tutte e 4 hanno alta % null perché sono colonne opzionali del dataset ANA
 Se una gara ha N lotti, l'importo viene ripetuto N volte. Per aggregazioni
 usare `importo_lotto`, non `importo_complessivo_gara`.
 
+**Importi negativi**: **12.862 righe** su 12.080.809 (0,11%) hanno
+`importo_lotto < 0` (somma −28,1 mln; il valore assoluto minimo è −14,8 mln nel
+2024/2025). Sono presenti in 14 anni, tutte con `stato = ATTIVO`. Il valore
+resta pubblicato nel clean e in `mart_cig` con `flag_importo_negativo = TRUE`;
+tutte le aggregazioni sommano/mediano solo `importo_lotto >= 0` (le righe
+restano nei conteggi). `mart_annuale` dichiara il peso escluso in
+`n_importi_negativi` / `importo_negativi`.
+
 **Importi elevati — verificare caso per caso**: alcuni importi sopra il
 miliardo sono reali (es. `B77825C53E` — €17.37Mld per servizio idrico Puglia
 2026-2046, confermato su ANAC), altri sono errati.

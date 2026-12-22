@@ -64,7 +64,11 @@ SELECT * FROM (VALUES
      '2024-07-10', '2024-07-01', 'AGGIUDICATA', 'CF4', 'SERVIZI', '0'),
     -- CIG_E: pubblicato nel 2023, non deve entrare nella partizione 2024
     ('CIG_E', '888', 'GARA E', '500000', '1', 'LOTTO E', '500000', '2023', '11',
-     '2023-11-10', '2023-11-01', 'AGGIUDICATA', 'CF5', 'LAVORI', '0')
+     '2023-11-10', '2023-11-01', 'AGGIUDICATA', 'CF5', 'LAVORI', '0'),
+    -- CIG_NEG: importo negativo (errore della fonte): resta nel conteggio,
+    -- ma fuori dalle somme
+    ('CIG_NEG', '777', 'GARA NEG', '1000', '1', 'LOTTO NEG', '-500', '2024', '8',
+     '2024-08-10', '2024-08-01', 'AGGIUDICATA', 'CF6', 'LAVORI', '0')
 ) AS t({RAW_COLUMNS})
 """
 
@@ -104,7 +108,9 @@ def test_dedup_righe_identiche_della_fonte() -> None:
         "SELECT cig, count(*) FROM clean_input GROUP BY cig ORDER BY cig"
     ).fetchall()
 
-    assert righe == [("CIG_A", 1), ("CIG_B", 1), ("CIG_C", 1), ("CIG_D", 1)]
+    assert righe == [
+        ("CIG_A", 1), ("CIG_B", 1), ("CIG_C", 1), ("CIG_D", 1), ("CIG_NEG", 1)
+    ]
 
 
 @pytest.mark.regression
@@ -165,12 +171,15 @@ def test_mart_esclude_e_dichiara_gli_importi_sospetti() -> None:
     con.execute("CREATE VIEW mart_annuale AS " + MART_SQL.read_text(encoding="utf-8"))
     riga = con.execute(
         """
-        SELECT anno, importo_totale, n_importi_sospetti, importo_sospetti
+        SELECT anno, importo_totale, n_importi_sospetti, importo_sospetti,
+               n_importi_negativi, importo_negativi
         FROM mart_annuale
         """
     ).fetchone()
 
-    assert riga == (2024, 1_800_000.0, 2, 9_400_334_903.0 + 1_623_651.0)
+    assert riga == (
+        2024, 1_800_000.0, 2, 9_400_334_903.0 + 1_623_651.0, 1, -500.0
+    )
 
 
 MART_CIG_SQL = DATASET_DIR / "sql" / "mart_cig.sql"
@@ -190,7 +199,8 @@ def test_mart_cig_grano_cross_anno_flag_e_colonne() -> None:
         CREATE TABLE clean_input AS SELECT * FROM (VALUES
             ('CIG_X', 2024, 100.0, false),
             ('CIG_X', 2025, 100.0, false),
-            ('CIG_Y', 2024, 9400334903.0, true)
+            ('CIG_Y', 2024, 9400334903.0, true),
+            ('CIG_NEG', 2024, -5.0, false)
         ) AS t(cig, anno_pubblicazione, importo_lotto, flag_importo_sospetto)
         """
     )
@@ -219,14 +229,20 @@ def test_mart_cig_grano_cross_anno_flag_e_colonne() -> None:
         "stato",
         "tipo_appalto_riservato",
         "flag_pnrr",
+        "flag_importo_negativo",
     ]
 
     n_righe, n_pk = con.execute(
         "SELECT count(*), count(DISTINCT (cig, anno_pubblicazione)) FROM mart_cig"
     ).fetchone()
-    assert (n_righe, n_pk) == (3, 3)
+    assert (n_righe, n_pk) == (4, 4)
 
     # l'importo sospetto resta riconoscibile nel mart
     assert con.execute(
-        "SELECT flag_importo_sospetto FROM mart_cig WHERE cig = 'CIG_Y'"
-    ).fetchone() == (True,)
+        "SELECT flag_importo_sospetto, flag_importo_negativo "
+        "FROM mart_cig WHERE cig = 'CIG_Y'"
+    ).fetchone() == (True, False)
+    assert con.execute(
+        "SELECT importo_lotto, flag_importo_negativo "
+        "FROM mart_cig WHERE cig = 'CIG_NEG'"
+    ).fetchone() == (-5.0, True)

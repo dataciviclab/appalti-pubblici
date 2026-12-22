@@ -32,14 +32,21 @@ li trasforma in mart analitici e li rende interrogabili via dashboard Streamlit.
 > in `n_importi_sospetti` / `importo_sospetti` di `mart_annuale`. Insieme valgono
 > 1.828 righe su 12,1 milioni = **19,2%** del valore 2007-2026 (35,7% nel 2024) e
 > **58,5% del 2007**: nella serie lunga ci sono anni in cui il totale è dominato
-> dalle esclusioni. Difetti della fonte e dettagli: `datasets/anac-bandi-gara/notes.md`.
+> dalle esclusioni. Inoltre **12.862 righe** con `importo_lotto < 0` restano nei
+> conteggi ma sono escluse dalle somme (`n_importi_negativi` / `importo_negativi`
+> in `mart_annuale`; `flag_importo_negativo` in `mart_cig`). Difetti della fonte
+> e dettagli: `datasets/anac-bandi-gara/notes.md`.
 
 > **Nota aggiudicazioni**: dal 2024 `importo_aggiudicazione` coincide quasi
 > sempre con la base d'asta (92,9-94,6% delle gare a lotto unico contro il
 > 41-61% del 2011-2023; issue #40): prezzi e ribassi sono confrontabili solo
 > fino al 2023. I mart espongono `flag_importo_confrontabile` (e
 > `flag_ribasso_confrontabile` in `mart_competitivita`); la semantica dal 2024
-> non è ancora confermata da ANAC.
+> non è ancora confermata da ANAC. Gli importi `>= 1 mld` (315 righe, €1.388,4
+> Mld) e quelli `<= 0` (20.840 righe) restano nel dettaglio con
+> `flag_importo_sospetto` / `flag_importo_non_positivo` ed escono dalle
+> aggregazioni di `mart_annuale` (`n_importi_sospetti`, `importo_sospetti`,
+> `n_importi_non_positivi`, `importo_non_positivi`).
 
 > **Nota copertura**: la serie parte dal 2007, ma il perimetro cambia due volte.
 > **2010-2014** e **2024-2025** includono molti affidamenti sotto soglia (mediana

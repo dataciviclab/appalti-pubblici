@@ -11,7 +11,7 @@ WITH bandi AS (
         MAX(denominazione_amministrazione_appaltante) AS sa,
         MAX(sezione_regionale) AS regione,
         MAX(oggetto_principale_contratto) AS settore,
-        SUM(importo_lotto) AS importo_lotto
+        SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0) AS importo_lotto
     FROM read_parquet('{support.bandi_gara.clean}')
     WHERE cf_amministrazione_appaltante IS NOT NULL
       AND NOT flag_importo_sospetto

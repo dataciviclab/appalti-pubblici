@@ -110,8 +110,17 @@ versione del delta (regola ANAC), non quella del full.
   di cui **158** datate esattamente `2026-12-31` (placeholder ricorrente). Non
   filtrate: l'audit controlla le date a livello di anno, e queste sono
   formalmente nel 2026: le contiamo qui, il report dell'audit non le distingue
-- importi ≥ 1 mld: 336 righe per €1.503,8 Mld — stessa corruzione dei bandi
-  (separatori appiattiti). Da flaggare anche qui (follow-up).
+- **Importi fuori scala e non positivi.** Misura sul clean attuale:
+  **315 righe** con `importo_aggiudicazione >= 1 mld` per **€1.388,4 Mld** (il
+  33% del totale), **368 negative** e **20.472 a zero** (20.840 righe
+  non positive, somma −28,2 mln). Il valore pubblicato **non viene riscritto**:
+  `mart_dettaglio` espone `flag_importo_sospetto` (>= 1 mld) e
+  `flag_importo_non_positivo` (<= 0). `mart_annuale` calcola importi e ribassi
+  solo su valori `0 < importo_aggiudicazione < 1 mld` (totale valido €2.810,3
+  Mld contro €4.198,7 Mld pubblicati) e dichiara il peso escluso in
+  `n_importi_sospetti` / `importo_sospetti` e
+  `n_importi_non_positivi` / `importo_non_positivi`. Stessa classe di errore dei
+  bandi (separatori appiattiti); non distingue reale da corrotto.
 - **`importo_aggiudicazione` cambia comportamento nel 2024.** Fino al 2023 è
   un prezzo: coincide col lotto nel 38-63% dei casi e nel 3-6% ha un ribasso
   > 0. Dal 2024 è una copia della base: 96,5% identico nel 2024, 97,1% nel

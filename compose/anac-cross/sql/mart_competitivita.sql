@@ -32,9 +32,10 @@ SELECT
     b.regione,
     COUNT(*) AS n_bandi,
     COUNT(DISTINCT b.cig) AS n_cig,
-    ROUND(SUM(b.importo_lotto), 0) AS importo_totale,
+    ROUND(SUM(b.importo_lotto) FILTER (WHERE b.importo_lotto >= 0), 0) AS importo_totale,
     SUM(CASE WHEN b.esito = 'AGGIUDICATA' THEN 1 ELSE 0 END) AS n_aggiudicati,
-    ROUND(SUM(CASE WHEN b.esito = 'AGGIUDICATA' THEN b.importo_lotto ELSE 0 END), 0) AS importo_aggiudicati,
+    ROUND(SUM(CASE WHEN b.esito = 'AGGIUDICATA' AND b.importo_lotto >= 0
+        THEN b.importo_lotto ELSE 0 END), 0) AS importo_aggiudicati,
     ROUND(AVG(a.num_imprese_offerenti), 1) AS offerenti_medi,
     -- Il ribasso e' confrontabile solo con aggiudicazioni fino al 2023:
     -- dal 2024 importo_aggiudicazione e' quasi sempre la base d'asta (issue #40).

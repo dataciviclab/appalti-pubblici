@@ -101,7 +101,7 @@ mart:
   validate:
     table_rules:
       mart_annuale:
-        required_columns: [anno, n_lotti, n_cig, n_stazioni_appaltanti, n_settori, importo_totale, importo_medio, importo_mediano, n_importi_sospetti, importo_sospetti, n_pnrr, importo_pnrr, n_aggiudicati, n_non_aggiudicati, importo_aggiudicati]
+        required_columns: [anno, n_lotti, n_cig, n_stazioni_appaltanti, n_settori, importo_totale, importo_medio, importo_mediano, n_importi_sospetti, importo_sospetti, n_importi_negativi, importo_negativi, n_pnrr, importo_pnrr, n_aggiudicati, n_non_aggiudicati, importo_aggiudicati]
         primary_key: [anno]
         not_null: [anno]
         min_rows: 1
@@ -131,9 +131,9 @@ mart:
         not_null: [cf_sa]
         min_rows: 100
       mart_cig:
-        required_columns: [cig, anno_pubblicazione, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante, provincia, regione, importo_lotto, flag_importo_sospetto, stato, tipo_appalto_riservato, flag_pnrr]
+        required_columns: [cig, anno_pubblicazione, cf_amministrazione_appaltante, denominazione_amministrazione_appaltante, provincia, regione, importo_lotto, flag_importo_sospetto, stato, tipo_appalto_riservato, flag_pnrr, flag_importo_negativo]
         primary_key: [cig, anno_pubblicazione]
-        not_null: [cig, anno_pubblicazione]
+        not_null: [cig, anno_pubblicazione, flag_importo_negativo]
         min_rows: 1
 validation:
   fail_on_error: true

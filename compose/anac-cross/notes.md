@@ -34,8 +34,9 @@ proprio.
 - Il perimetro dei bandi cambia nel tempo (2010-2014 e 2024-2025 includono
   affidamenti sotto soglia): la finestra confrontabile è 2015-2023.
 - Gli importi `flag_importo_sospetto` sono esclusi dalle aggregazioni dei bandi;
-  le date con anno > 2026 non vengono filtrate automaticamente (`safe_date`
-  copre solo 1800-2100) e restano avvisi dell'audit.
+  anche gli `importo_lotto < 0` restano nei conteggi ma fuori dalle somme dei
+  mart cross. Le date con anno > 2026 non vengono filtrate automaticamente
+  (`safe_date` copre solo 1800-2100) e restano avvisi dell'audit.
 - `anac_aggiudicazioni.importo_aggiudicazione` dal 2024 è quasi sempre uguale
   alla base d'asta (issue #40): prezzi e ribassi recenti non sono confrontabili
   con il pre-2024. `mart_competitivita.ribasso_medio` usa solo aggiudicazioni

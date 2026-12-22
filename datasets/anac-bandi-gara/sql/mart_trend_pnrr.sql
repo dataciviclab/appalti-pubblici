@@ -9,11 +9,12 @@ SELECT
     COUNT(*) AS n_lotti,
     COUNT(DISTINCT cig) AS n_bandi,
     COUNT(DISTINCT cf_amministrazione_appaltante) AS n_stazioni,
-    ROUND(SUM(importo_lotto), 0) AS importo_totale,
-    ROUND(AVG(importo_lotto), 0) AS importo_medio,
-    -- quota PNRR sul totale del settore-regione-anno
-    ROUND(SUM(importo_lotto) * 100.0
-        / NULLIF(SUM(SUM(importo_lotto)) OVER (PARTITION BY anno_pubblicazione, sezione_regionale, oggetto_principale_contratto), 0), 2)
+    ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_totale,
+    ROUND(AVG(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_medio,
+    -- quota PNRR sul totale del settore-regione-anno (importi negativi esclusi)
+    ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0) * 100.0
+        / NULLIF(SUM(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0))
+            OVER (PARTITION BY anno_pubblicazione, sezione_regionale, oggetto_principale_contratto), 0), 2)
         AS quota_pct_settore
 FROM clean_input
 WHERE stato = 'ATTIVO'
