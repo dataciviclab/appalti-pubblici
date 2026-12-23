@@ -127,7 +127,7 @@ usare `importo_lotto`, non `importo_complessivo_gara`.
 
 **Importi negativi**: **12.862 righe** su 12.080.809 (0,11%) hanno
 `importo_lotto < 0` (somma −28,1 mln; il valore assoluto minimo è −14,8 mln nel
-2024/2025). Sono presenti in 14 anni, tutte con `stato = ATTIVO`. Il valore
+2024/2025). Sono presenti in 15 anni, tutte con `stato = ATTIVO`. Il valore
 resta pubblicato nel clean e in `mart_cig` con `flag_importo_negativo = TRUE`;
 tutte le aggregazioni sommano/mediano solo `importo_lotto >= 0` (le righe
 restano nei conteggi). `mart_annuale` dichiara il peso escluso in

@@ -42,5 +42,6 @@ proprio.
   con il pre-2024. `mart_competitivita.ribasso_medio` usa solo aggiudicazioni
   fino al 2023 (altrimenti `NULL`, con `flag_ribasso_confrontabile`) e
   `mart_sforamento` espone `flag_importo_confrontabile`.
-- `mart_panoramica` e `mart_chi_paga` leggono i clean dei support, non i mart
-  dei singoli dataset.
+- `mart_panoramica` legge il clean di `bandi_gara`; `mart_chi_paga` legge i mart
+  `quadro_economico.mart` e `fonti_finanziamento.mart` e i clean di
+  `bandi_gara` e `stazioni_appaltanti`.
