@@ -133,6 +133,11 @@ tutte le aggregazioni sommano/mediano solo `importo_lotto >= 0` (le righe
 restano nei conteggi). `mart_annuale` dichiara il peso escluso in
 `n_importi_negativi` / `importo_negativi`.
 
+**`mart_sa_profilo`**: espone `importo_medio` (`AVG`) e `importo_mediano`
+(`MEDIAN`) sugli stessi importi validi (`importo_lotto >= 0`, non sospetti).
+Prima `importo_mediano` era l'alias storico di `AVG` (non la mediana); la
+dashboard ora usa `importo_medio`.
+
 **Importi elevati — verificare caso per caso**: alcuni importi sopra il
 miliardo sono reali (es. `B77825C53E` — €17.37Mld per servizio idrico Puglia
 2026-2046, confermato su ANAC), altri sono errati.

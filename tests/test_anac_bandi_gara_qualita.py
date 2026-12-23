@@ -246,3 +246,56 @@ def test_mart_cig_grano_cross_anno_flag_e_colonne() -> None:
         "SELECT importo_lotto, flag_importo_negativo "
         "FROM mart_cig WHERE cig = 'CIG_NEG'"
     ).fetchone() == (-5.0, True)
+
+
+MART_SA_PROFILO_SQL = DATASET_DIR / "sql" / "mart_sa_profilo.sql"
+
+
+@pytest.mark.regression
+def test_mart_sa_profilo_distingue_media_e_mediana() -> None:
+    """`importo_mediano` era l'alias storico di AVG (non la mediana)."""
+    con = duckdb.connect()
+    righe = [
+        f"('CIG{i:02d}', 'CF1', 'SA UNO', 'Lazio', {i}.0, 'LAVORI', 2024, "
+        "'ATTIVO', FALSE, FALSE)"
+        for i in range(1, 11)
+    ]
+    righe += [
+        "('CIG11', 'CF1', 'SA UNO', 'Lazio', 1000.0, 'LAVORI', 2024, "
+        "'ATTIVO', FALSE, FALSE)",
+        # Importo negativo: resta nei conteggi, escluso dalle metriche.
+        "('CIG12', 'CF1', 'SA UNO', 'Lazio', -500.0, 'LAVORI', 2024, "
+        "'ATTIVO', FALSE, FALSE)",
+        # Importo sospetto: escluso dal WHERE del mart.
+        "('CIG13', 'CF1', 'SA UNO', 'Lazio', 9e9, 'LAVORI', 2024, "
+        "'ATTIVO', TRUE, FALSE)",
+    ]
+    con.execute(
+        """
+        CREATE TABLE clean_input AS
+        SELECT * FROM (VALUES
+        """
+        + ", ".join(righe)
+        + """
+        ) AS t(cig, cf_amministrazione_appaltante,
+               denominazione_amministrazione_appaltante, sezione_regionale,
+               importo_lotto, oggetto_principale_contratto, anno_pubblicazione,
+               stato, flag_importo_sospetto, flag_pnrr)
+        """
+    )
+    con.execute(
+        "CREATE VIEW mart_sa_profilo AS "
+        + MART_SA_PROFILO_SQL.read_text(encoding="utf-8")
+    )
+
+    n_bandi, importo_totale, importo_medio, importo_mediano = con.execute(
+        """
+        SELECT n_bandi, importo_totale, importo_medio, importo_mediano
+        FROM mart_sa_profilo
+        """
+    ).fetchone()
+
+    assert n_bandi == 12
+    assert importo_totale == 1055.0
+    assert importo_medio == 96.0, "AVG degli importi validi (1055 / 11)"
+    assert importo_mediano == 6.0, "MEDIAN degli importi validi, non AVG"
