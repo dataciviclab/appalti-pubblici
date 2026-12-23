@@ -27,11 +27,29 @@ SELECT
         WHERE importo_aggiudicazione > 0
           AND importo_aggiudicazione < 1000000000) AS importo_minimo,
     AVG(ribasso_aggiudicazione) FILTER (
-        WHERE importo_aggiudicazione > 0
-          AND importo_aggiudicazione < 1000000000) AS ribasso_medio,
+        WHERE year(data_aggiudicazione_definitiva) <= 2023
+          AND importo_aggiudicazione > 0
+          AND importo_aggiudicazione < 1000000000
+          AND ribasso_aggiudicazione >= 0
+          AND ribasso_aggiudicazione < 100) AS ribasso_medio,
     MEDIAN(ribasso_aggiudicazione) FILTER (
-        WHERE importo_aggiudicazione > 0
-          AND importo_aggiudicazione < 1000000000) AS ribasso_mediano,
+        WHERE year(data_aggiudicazione_definitiva) <= 2023
+          AND importo_aggiudicazione > 0
+          AND importo_aggiudicazione < 1000000000
+          AND ribasso_aggiudicazione >= 0
+          AND ribasso_aggiudicazione < 100) AS ribasso_mediano,
+    SUM(CASE WHEN year(data_aggiudicazione_definitiva) <= 2023
+              AND importo_aggiudicazione > 0
+              AND importo_aggiudicazione < 1000000000
+              AND ribasso_aggiudicazione >= 0
+              AND ribasso_aggiudicazione < 100
+        THEN 1 ELSE 0 END) AS n_ribassi_validi,
+    SUM(CASE WHEN year(data_aggiudicazione_definitiva) <= 2023
+              AND importo_aggiudicazione > 0
+              AND importo_aggiudicazione < 1000000000
+              AND NOT COALESCE(ribasso_aggiudicazione >= 0
+                               AND ribasso_aggiudicazione < 100, FALSE)
+        THEN 1 ELSE 0 END) AS n_ribassi_esclusi,
     SUM(numero_offerte_ammesse) AS offerte_ammesse_totale,
     SUM(numero_offerte_escluse) AS offerte_escluse_totale,
     AVG(num_imprese_offerenti) AS imprese_offerenti_medie,

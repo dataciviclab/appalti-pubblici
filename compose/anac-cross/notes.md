@@ -39,8 +39,11 @@ proprio.
   (`safe_date` copre solo 1800-2100) e restano avvisi dell'audit.
 - `anac_aggiudicazioni.importo_aggiudicazione` dal 2024 è quasi sempre uguale
   alla base d'asta (issue #40): prezzi e ribassi recenti non sono confrontabili
-  con il pre-2024. `mart_competitivita.ribasso_medio` usa solo aggiudicazioni
-  fino al 2023 (altrimenti `NULL`, con `flag_ribasso_confrontabile`) e
+  con il pre-2024. `mart_competitivita` usa l'**anno bando** come unità:
+  `flag_ribasso_confrontabile = (anno bando <= 2023)` e `ribasso_medio` è NULL
+  per i bandi dal 2024, calcolato per i bandi <= 2023 solo su aggiudicazioni
+  valide (anno aggiudicazione <= 2023, ribasso `0 <= r < 100`), con `agg` a una
+  riga per CIG prima del join (niente duplicazione di lotti/importi).
   `mart_sforamento` espone `flag_importo_confrontabile`.
 - `mart_panoramica` legge il clean di `bandi_gara`; `mart_chi_paga` legge i mart
   `quadro_economico.mart` e `fonti_finanziamento.mart` e i clean di

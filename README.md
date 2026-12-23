@@ -41,9 +41,10 @@ li trasforma in mart analitici e li rende interrogabili via dashboard Streamlit.
 > sempre con la base d'asta (92,9-94,6% delle gare a lotto unico contro il
 > 41-61% del 2011-2023; issue #40): prezzi e ribassi sono confrontabili solo
 > fino al 2023. I mart espongono `flag_importo_confrontabile` (e
-> `flag_ribasso_confrontabile` in `mart_competitivita`); la semantica dal 2024
-> non è ancora confermata da ANAC. Gli importi `>= 1 mld` (315 righe, €1.388,4
-> Mld) e quelli `<= 0` (20.840 righe) restano nel dettaglio con
+> `flag_ribasso_confrontabile` in `mart_competitivita`, `flag_ribasso_valido` in
+> `mart_dettaglio`); il ribasso è valido solo con `0 <= r < 100`. La semantica
+> dal 2024 non è ancora confermata da ANAC. Gli importi `>= 1 mld` (315 righe,
+> €1.388,4 Mld) e quelli `<= 0` (20.840 righe) restano nel dettaglio con
 > `flag_importo_sospetto` / `flag_importo_non_positivo` ed escono dalle
 > aggregazioni di `mart_annuale` (`n_importi_sospetti`, `importo_sospetti`,
 > `n_importi_non_positivi`, `importo_non_positivi`).
