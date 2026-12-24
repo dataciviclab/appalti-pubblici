@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_collaudo"
+  description: "Collaudo dei lavori ANAC: esito, date di delibera e certificazione, riserve e contenzioso per CIG e aggiudicazione."
   source_id: "anac"
   tags: [appalti, anac, collaudo]
   category: appalti
@@ -69,8 +70,10 @@ mart:
   validate:
     table_rules:
       mart_collaudo:
+        required_columns: [anno, esito_collaudo, n_collaudi, n_cig, riserve_medie, contenzioso_medio]
+        primary_key: [anno, esito_collaudo]
+        not_null: [anno, esito_collaudo]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

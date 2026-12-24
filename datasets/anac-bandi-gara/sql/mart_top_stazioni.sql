@@ -9,9 +9,12 @@ SELECT
     COUNT(DISTINCT cig) AS n_gare,
     COUNT(*) AS n_lotti,
     ROUND(COUNT(*) * 1.0 / NULLIF(COUNT(DISTINCT cig), 0), 1) AS lotti_medi_per_gara,
-    ROUND(SUM(importo_lotto), 0) AS importo_totale,
-    ROUND(AVG(importo_lotto), 0) AS importo_medio,
-    ROW_NUMBER() OVER (PARTITION BY anno_pubblicazione ORDER BY SUM(importo_lotto) DESC) AS rank_per_anno
+    ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_totale,
+    ROUND(AVG(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_medio,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno_pubblicazione
+        ORDER BY SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0) DESC
+    ) AS rank_per_anno
 FROM clean_input
 WHERE stato = 'ATTIVO'
   AND NOT flag_importo_sospetto

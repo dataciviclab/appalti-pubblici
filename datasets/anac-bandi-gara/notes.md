@@ -125,6 +125,19 @@ Nota: tutte e 4 hanno alta % null perché sono colonne opzionali del dataset ANA
 Se una gara ha N lotti, l'importo viene ripetuto N volte. Per aggregazioni
 usare `importo_lotto`, non `importo_complessivo_gara`.
 
+**Importi negativi**: **12.862 righe** su 12.080.809 (0,11%) hanno
+`importo_lotto < 0` (somma −28,1 mln; il valore assoluto minimo è −14,8 mln nel
+2024/2025). Sono presenti in 15 anni, tutte con `stato = ATTIVO`. Il valore
+resta pubblicato nel clean e in `mart_cig` con `flag_importo_negativo = TRUE`;
+tutte le aggregazioni sommano/mediano solo `importo_lotto >= 0` (le righe
+restano nei conteggi). `mart_annuale` dichiara il peso escluso in
+`n_importi_negativi` / `importo_negativi`.
+
+**`mart_sa_profilo`**: espone `importo_medio` (`AVG`) e `importo_mediano`
+(`MEDIAN`) sugli stessi importi validi (`importo_lotto >= 0`, non sospetti).
+Prima `importo_mediano` era l'alias storico di `AVG` (non la mediana); la
+dashboard ora usa `importo_medio`.
+
 **Importi elevati — verificare caso per caso**: alcuni importi sopra il
 miliardo sono reali (es. `B77825C53E` — €17.37Mld per servizio idrico Puglia
 2026-2046, confermato su ANAC), altri sono errati.
@@ -169,30 +182,16 @@ parte del valore pubblicato è esclusa.
 | `data_scadenza_offerta` prima della pubblicazione | 1,5M righe, di cui 1,44M affidamenti diretti | ANAC conferma (risposta PEC 30/07/2026): la scadenza offerte "non ricorre negli affidamenti diretti". Non usare per calcoli di efficienza |
 | Date future plausibili (refusi) | **407** `data_scadenza_offerta` con anno > 2026 (max **2088**); altrove: 284 `data_emissione_sal` fino al 2062, 42 `data_cert_collaudo` al 2033, 8 subappalti al 2055 | **non filtrate**: `safe_date` scarta solo gli anni fuori 1800-2100, e il dominio non è deducibile dalla data. `scripts/audit_datasets.py` le elenca come avvisi con il conteggio: escluderle è una scelta di analisi, non di pulizia |
 
-### Deriva di schema tra partizioni (aperta)
+### Schema tra partizioni (risolto)
 
-Le partizioni anno non hanno tutte lo stesso schema: lo sniffing dei tipi del
-CSV decide per anno, e il 2026 (che arriva dal delta `cig`, con valori
-alfanumerici) finisce diverso dagli altri.
-
-| colonna | partizioni | tipo |
-|---|---|---|
-| `CF_SA_DELEGANTE` / `CF_SA_DELEGATA` | 2011, 2014 | `BIGINT` invece di `VARCHAR` |
-| `COD_MOTIVO_CANCELLAZIONE` | 2012-2022, 2025 | `DOUBLE` invece di `VARCHAR` |
-| `COD_ESITO`, `COD_MODALITA_INDIZIONE_*`, `COD_MOTIVO_URGENZA`, `COD_STRUMENTO_SVOLGIMENTO`, `cod_modalita_realizzazione`, `cod_tipo_scelta_contraente` | 2026 | `VARCHAR` invece di `BIGINT`/`DOUBLE` |
-
-Due danni concreti. Il primo: nelle partizioni dove il codice fiscale è letto
-come `BIGINT` gli zeri iniziali sono **persi** (`01234567890` → `1234567890`),
-e non si recuperano castando a valle — servirebbe rileggere il raw come testo.
-Il secondo: chi legge le partizioni una per una (o `_data` su GCS) incontra tipi
-diversi per la stessa colonna.
-
-`scripts/audit_datasets.py` ha ora il controllo che mancava («schema identico in
-tutte le partizioni anno») e oggi **esce con codice 1 proprio su questo
-dataset**. Il fix previsto è `clean.read.all_varchar: true` — tutte le colonne
-testo, i tipi dichiarati esplicitamente nel clean dalle macro — che elimina lo
-sniffing per anno e rende superfluo `sample_size: -1`. Va fatto con un run
-completo delle 20 partizioni per verificarne gli effetti, quindi non in questa PR.
+Le partizioni anno hanno schema uniforme sulle colonne critiche: `clean.sql`
+casta esplicitamente a `VARCHAR` i codici e i codici fiscali (`CF_SA_DELEGANTE`,
+`CF_SA_DELEGATA`, `COD_MOTIVO_CANCELLAZIONE`, `COD_ESITO`, `COD_MODALITA_*`,
+`COD_MOTIVO_URGENZA`, `COD_STRUMENTO_SVOLGIMENTO`, `cod_modalita_realizzazione`,
+`cod_tipo_scelta_contraente`), eliminando la deriva dello sniffing per anno e
+preservando gli zeri iniziali dei CF. `scripts/audit_datasets.py` verifica lo
+schema identico tra le 20 partizioni e oggi non segnala errori (restano solo gli
+avvisi su CIG cross-anno e date > 2026).
 
 **La chiave primaria vale per anno, non per dataset.** `validate.primary_key:
 [cig]` è verde su ogni partizione (il toolkit valida per anno): 12.080.809

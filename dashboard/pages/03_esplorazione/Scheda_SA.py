@@ -39,7 +39,7 @@ if sa_input:
 
                     c5, c6, c7 = st.columns(3)
                     c5.metric("CIG", fmt_num(row['n_cig']))
-                    c6.metric("Importo medio", fmt_eur_short(row['importo_mediano']))
+                    c6.metric("Importo medio", fmt_eur_short(row['importo_medio']))
                     c7.metric("PNRR", fmt_num(row['n_pnrr']))
 
                     st.caption(f"Attiva dal {int(row['anno_primo'])} al {int(row['ultimo_anno'])}")

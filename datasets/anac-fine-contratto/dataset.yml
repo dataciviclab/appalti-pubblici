@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_fine_contratto"
+  description: "Conclusione e interruzione dei contratti ANAC: data di ultimazione effettiva, risoluzioni e interruzioni anticipate per CIG."
   source_id: "anac"
   tags: [appalti, anac, fine, contratto, esecuzione]
   category: appalti
@@ -71,10 +72,15 @@ mart:
   validate:
     table_rules:
       mart_fine_contratto:
+        required_columns: [anno, n_conclusi, n_cig, n_con_risoluzione, n_con_interruzione, n_conclusione_anticipata, quota_risoluzione_pct, quota_interruzione_pct]
+        primary_key: [anno]
+        not_null: [anno]
         min_rows: 10
       mart_motivi_fine:
+        required_columns: [tipo, motivo, n_contratti]
+        primary_key: [tipo, motivo]
+        not_null: [tipo, motivo]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

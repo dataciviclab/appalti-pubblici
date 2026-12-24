@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_sospensioni"
+  description: "Sospensioni dei lavori ANAC: date, durata, motivi e ripresa per CIG e aggiudicazione."
   source_id: "anac"
   tags: [appalti, anac, sospensioni, ritardi, esecuzione]
   category: appalti
@@ -68,8 +69,10 @@ mart:
   validate:
     table_rules:
       mart_sospensioni:
+        required_columns: [anno, descrizione_motivo, n_sospensioni, n_cig, n_con_ripresa, n_durata_anomala, giorni_medi, giorni_max, giorni_totali]
+        primary_key: [anno, descrizione_motivo]
+        not_null: [anno, descrizione_motivo]
         min_rows: 10
-
 validation:
   fail_on_error: true
 

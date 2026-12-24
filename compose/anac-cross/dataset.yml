@@ -6,7 +6,7 @@ dataset:
   source_id: "dataciviclab_composite"
   tags: [appalti, anac, compose, cross]
   category: appalti
-  description: "Compose ANAC mart-only: 7 viste incrociate (bandi x aggiudicazioni x esecuzione) lette dai dataset ANAC pubblicati, senza layer clean intermedio."
+  description: "Compose ANAC mart-only: 9 viste incrociate (bandi x aggiudicazioni x esecuzione) lette dai dataset ANAC pubblicati, senza layer clean intermedio."
   years: [2026]
   time_coverage:
     mode: snapshot
@@ -113,24 +113,50 @@ mart:
   validate:
     table_rules:
       mart_panoramica:
+        required_columns: [anno, settore, regione, n_lotti, n_cig, n_stazioni_appaltanti, importo_lotto_totale, importo_lotto_medio, n_pnrr, importo_pnrr, n_aggiudicati, importo_aggiudicati, tasso_aggiudicazione_pct, quota_pnrr_pct]
+        primary_key: [anno, settore, regione]
+        not_null: [anno, settore, regione]
         min_rows: 10
       mart_imprese:
+        required_columns: [cf, denominazione, tipo_soggetto, n_aggiudicazioni, n_lotti_vinti, n_gare_partecipate, n_subappalti, ruolo_prevalente, totale_attivita]
+        primary_key: [cf]
+        not_null: [cf]
         min_rows: 100000
       mart_ritardi_per_sa:
+        required_columns: [sa, settore, regione, n_ritardi, n_cig_ritardo, max_gg_ritardo, media_gg_ritardo, importo_ritardo_totale]
+        primary_key: [sa, settore, regione]
+        not_null: [sa, settore]
         min_rows: 100
       mart_competitivita:
+        required_columns: [anno, regione, n_bandi, n_cig, importo_totale, n_aggiudicati, importo_aggiudicati, offerenti_medi, ribasso_medio, tasso_aggiudicazione_pct, flag_ribasso_confrontabile]
+        primary_key: [anno, regione]
+        not_null: [anno, regione, flag_ribasso_confrontabile]
         min_rows: 100
       mart_esecuzione:
+        required_columns: [anno, regione, settore, n_contratti, n_con_stipula, n_con_inizio, n_con_ultimazione, giorni_medi_aggiudicazione_stipula, giorni_medi_stipula_inizio, giorni_medi_scostamento_termine, n_in_ritardo, quota_in_ritardo_pct, giorni_medi_sospensione, varianti_medie]
+        primary_key: [anno, regione, settore]
+        not_null: [anno, settore]
         min_rows: 10
       mart_ritardi_contratto:
+        required_columns: [cf_sa, sa, regione, settore, n_contratti, n_in_ritardo, quota_in_ritardo_pct, giorni_medi_scostamento, giorni_mediani_scostamento, giorni_max_scostamento, importo_lotto_totale, importo_in_ritardo]
+        primary_key: [cf_sa, sa, regione, settore]
+        not_null: [cf_sa, sa, settore]
         min_rows: 10
       mart_collaudo_ritardo:
+        required_columns: [anno, regione, settore, n_opere_ultimate, n_con_record, n_senza_record, n_record_senza_data, n_con_data, quota_senza_record_pct, quota_senza_data_certificato_pct, giorni_mediani_ultimazione_collaudo, giorni_medi_ultimazione_collaudo]
+        primary_key: [anno, regione, settore]
+        not_null: [anno, settore]
         min_rows: 10
       mart_sforamento:
+        required_columns: [cig, id_aggiudicazione, anno, regione, settore, sa, importo_base, importo_consuntivo, sforamento, sforamento_pct, base_scontata, sforamento_scontato, sforamento_scontato_pct, importo_aggiudicato, ribasso_pct, n_varianti, motivi, plausibile, motivo_esclusione, doppio_esatto, flag_importo_confrontabile]
+        primary_key: [cig, id_aggiudicazione]
+        not_null: [cig, id_aggiudicazione, flag_importo_confrontabile]
         min_rows: 10
       mart_chi_paga:
+        required_columns: [anno, regione, settore, natura_sa, n_contratti, n_esclusi_importo_sospetto, n_con_fonte, quota_con_fonte_pct, importo_contrattuale_mld, importo_finanziato_mld, rapporto_finanziato_contratto, fin_bilancio_sa_mld, fin_bilancio_amministrazione_mld, fin_ue_mld, fin_altro_pubblico_mld, fin_mutuo_mld, fin_privati_mld, fin_altro_mld]
+        primary_key: [anno, regione, settore, natura_sa]
+        not_null: [anno, settore, natura_sa]
         min_rows: 10
-
 duckdb:
   # 8GB su una macchina da 7,9GB faceva andare il sistema in paging.
   memory_limit: "5GB"

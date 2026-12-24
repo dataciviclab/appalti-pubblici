@@ -8,13 +8,15 @@ SELECT
     MAX(sezione_regionale) AS regione,
     COUNT(*) AS n_bandi,
     COUNT(DISTINCT cig) AS n_cig,
-    ROUND(SUM(importo_lotto), 0) AS importo_totale,
-    ROUND(AVG(importo_lotto), 0) AS importo_mediano,
+    ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_totale,
+    ROUND(AVG(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_medio,
+    ROUND(MEDIAN(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_mediano,
     COUNT(DISTINCT oggetto_principale_contratto) AS n_settori,
     MIN(anno_pubblicazione) AS anno_primo,
     MAX(anno_pubblicazione) AS ultimo_anno,
     SUM(CASE WHEN flag_pnrr = TRUE THEN 1 ELSE 0 END) AS n_pnrr,
-    ROUND(SUM(CASE WHEN flag_pnrr = TRUE THEN importo_lotto ELSE 0 END), 0) AS importo_pnrr
+    ROUND(SUM(CASE WHEN flag_pnrr = TRUE AND importo_lotto >= 0
+        THEN importo_lotto ELSE 0 END), 0) AS importo_pnrr
 FROM clean_input
 WHERE stato = 'ATTIVO'
   AND NOT flag_importo_sospetto

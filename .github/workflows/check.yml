@@ -34,3 +34,15 @@ jobs:
     with:
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
+
+  # Test del repo: gira sempre (non dipende da detect), anche per modifiche a
+  # dashboard/docs. I test sono unitari (fixture DuckDB, nessuna rete).
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          install-extras: "dev"
+      - name: pytest
+        run: pytest tests/ -q

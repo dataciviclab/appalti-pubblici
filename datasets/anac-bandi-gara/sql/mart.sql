@@ -13,16 +13,23 @@ SELECT
     COUNT(DISTINCT cig) AS n_cig,
     COUNT(DISTINCT cf_amministrazione_appaltante) AS n_stazioni_appaltanti,
     COUNT(DISTINCT oggetto_principale_contratto) AS n_settori,
-    ROUND(SUM(importo_lotto) FILTER (WHERE NOT flag_importo_sospetto), 0) AS importo_totale,
-    ROUND(AVG(importo_lotto) FILTER (WHERE NOT flag_importo_sospetto), 0) AS importo_medio,
-    ROUND(MEDIAN(importo_lotto) FILTER (WHERE NOT flag_importo_sospetto), 0) AS importo_mediano,
+    ROUND(SUM(importo_lotto) FILTER (
+        WHERE NOT flag_importo_sospetto AND importo_lotto >= 0), 0) AS importo_totale,
+    ROUND(AVG(importo_lotto) FILTER (
+        WHERE NOT flag_importo_sospetto AND importo_lotto >= 0), 0) AS importo_medio,
+    ROUND(MEDIAN(importo_lotto) FILTER (
+        WHERE NOT flag_importo_sospetto AND importo_lotto >= 0), 0) AS importo_mediano,
     SUM(CASE WHEN flag_importo_sospetto THEN 1 ELSE 0 END) AS n_importi_sospetti,
     ROUND(SUM(CASE WHEN flag_importo_sospetto THEN importo_lotto ELSE 0 END), 0) AS importo_sospetti,
+    SUM(CASE WHEN importo_lotto < 0 THEN 1 ELSE 0 END) AS n_importi_negativi,
+    ROUND(SUM(CASE WHEN importo_lotto < 0 THEN importo_lotto ELSE 0 END), 0) AS importo_negativi,
     SUM(CASE WHEN flag_pnrr = TRUE THEN 1 ELSE 0 END) AS n_pnrr,
-    ROUND(SUM(CASE WHEN flag_pnrr = TRUE AND NOT flag_importo_sospetto THEN importo_lotto ELSE 0 END), 0) AS importo_pnrr,
+    ROUND(SUM(CASE WHEN flag_pnrr = TRUE AND NOT flag_importo_sospetto
+        AND importo_lotto >= 0 THEN importo_lotto ELSE 0 END), 0) AS importo_pnrr,
     SUM(CASE WHEN ESITO = 'AGGIUDICATA' THEN 1 ELSE 0 END) AS n_aggiudicati,
     SUM(CASE WHEN ESITO != 'AGGIUDICATA' OR ESITO IS NULL THEN 1 ELSE 0 END) AS n_non_aggiudicati,
-    ROUND(SUM(CASE WHEN ESITO = 'AGGIUDICATA' AND NOT flag_importo_sospetto THEN importo_lotto ELSE 0 END), 0) AS importo_aggiudicati
+    ROUND(SUM(CASE WHEN ESITO = 'AGGIUDICATA' AND NOT flag_importo_sospetto
+        AND importo_lotto >= 0 THEN importo_lotto ELSE 0 END), 0) AS importo_aggiudicati
 FROM clean_input
 GROUP BY anno_pubblicazione
 ORDER BY anno_pubblicazione

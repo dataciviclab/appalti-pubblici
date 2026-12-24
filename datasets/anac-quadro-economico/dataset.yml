@@ -6,7 +6,7 @@ dataset:
   source_id: "anac"
   tags: [appalti, anac, quadro-economico, importi, varianti]
   category: appalti
-  description: "ANAC quadro economico: importi per CIG a base d'asta, consuntivo e varianti. E' la fonte degli importi che manca a `varianti`: permette di misurare lo scostamento tra importo a base e consuntivo."
+  description: "Quadro economico ANAC per CIG e aggiudicazione: importo a base d'asta, consuntivo, varianti ed eventi; misura lo scostamento tra base e consuntivo."
   years: [2026]
   time_coverage:
     start_year: 2000
@@ -82,15 +82,15 @@ mart:
   validate:
     table_rules:
       mart_cig:
-        primary_key:
-          - "cig"
-          - "id_aggiudicazione"
+        required_columns: [cig, id_aggiudicazione, importo_base, importo_finale, scostamento, scostamento_pct, somme_base, somme_finali, n_varianti, n_eventi, ha_consuntivo, data_prima_variante, data_ultima_variante, flag_base_sospetta, flag_base_grande]
+        primary_key: [cig, id_aggiudicazione]
+        not_null: [cig, id_aggiudicazione]
         min_rows: 1
       mart_eventi:
-        primary_key:
-          - "descrizione_evento"
+        required_columns: [descrizione_evento, n_righe, n_cig, n_con_data, importo_contratto_mediano, importo_contratto_medio, importo_contratto_mld]
+        primary_key: [descrizione_evento]
+        not_null: [descrizione_evento]
         min_rows: 2
-
 duckdb:
   # 9 file (full + 8 delta) e ~10M righe: a 2 GB la clean andava in OOM.
   memory_limit: "5GB"

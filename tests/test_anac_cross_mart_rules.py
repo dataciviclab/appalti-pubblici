@@ -182,10 +182,11 @@ def test_mart_sforamento_espone_la_base_scontata_e_non_inventa_il_ribasso(tmp_pa
         tmp_path / "agg" / "a.parquet",
         """
         SELECT * FROM (VALUES
-            ('CIG_A', 1, 900.0,  10.0),
-            ('CIG_B', 2, 1000.0, NULL),
-            ('CIG_C', 3, 12e9,    0.0)
-        ) AS t(cig, id_aggiudicazione, importo_aggiudicazione, ribasso_aggiudicazione)
+            ('CIG_A', 1, 900.0,  10.0, DATE '2020-01-01'),
+            ('CIG_B', 2, 1000.0, NULL, DATE '2019-01-01'),
+            ('CIG_C', 3, 12e9,    0.0, DATE '2025-01-01')
+        ) AS t(cig, id_aggiudicazione, importo_aggiudicazione, ribasso_aggiudicazione,
+               data_aggiudicazione_definitiva)
         """,
     )
     varianti = _scrivi(
@@ -222,8 +223,10 @@ def test_mart_sforamento_espone_la_base_scontata_e_non_inventa_il_ribasso(tmp_pa
     assert a["sforamento"] == -50.0, "grezzo: consuntivo meno base piena"
     assert a["sforamento_scontato"] == 50.0, "scontato: il ribasso non e' uno sforamento"
     assert a["plausibile"] is True
+    assert a["flag_importo_confrontabile"] is True
 
     b = righe["CIG_B"]
+    assert b["flag_importo_confrontabile"] is True
     assert b["base_scontata"] is None, "ribasso ignoto: NULL, non 0"
     assert b["sforamento_scontato"] is None, (
         "senza ribasso lo sconto non esiste: fingere 0 direbbe 'nessuno sconto' "
@@ -235,3 +238,121 @@ def test_mart_sforamento_espone_la_base_scontata_e_non_inventa_il_ribasso(tmp_pa
     assert c["motivo_esclusione"] == "base oltre 10 mld", (
         "la coda va esclusa dal confronto, non solo segnalata"
     )
+    assert c["flag_importo_confrontabile"] is False, (
+        "dal 2024 importo_aggiudicazione non e' confrontabile come prezzo"
+    )
+
+
+@pytest.mark.regression
+def test_mart_competitivita_esclude_il_ribasso_dal_2024(tmp_path: Path) -> None:
+    con = duckdb.connect()
+    bandi = _scrivi(
+        con,
+        tmp_path / "bandi" / "b.parquet",
+        """
+        SELECT * FROM (VALUES
+            ('CIG_1', 2021, 'Lazio', 'Lavori', 100.0, 'AGGIUDICATA', FALSE, 'ATTIVO'),
+            ('CIG_2', 2021, 'Lazio', 'Lavori', 200.0, 'AGGIUDICATA', FALSE, 'ATTIVO'),
+            ('CIG_3', 2025, 'Lazio', 'Lavori', 300.0, 'AGGIUDICATA', FALSE, 'ATTIVO')
+        ) AS t(cig, anno_pubblicazione, sezione_regionale, oggetto_principale_contratto,
+               importo_lotto, esito, flag_importo_sospetto, stato)
+        """,
+    )
+    agg = _scrivi(
+        con,
+        tmp_path / "agg" / "a.parquet",
+        """
+        SELECT * FROM (VALUES
+            ('CIG_1', 3, 100.0, 10.0, DATE '2021-06-01'),
+            ('CIG_2', 5, 200.0, 20.0, DATE '2021-07-01'),
+            ('CIG_3', 4, 300.0,  0.0, DATE '2025-02-01')
+        ) AS t(cig, num_imprese_offerenti, importo_aggiudicazione, ribasso_aggiudicazione,
+               data_aggiudicazione_definitiva)
+        """,
+    )
+    sql = (SQL_DIR / "mart_competitivita.sql").read_text(encoding="utf-8")
+    sql = sql.replace("{support.bandi_gara.clean}", bandi)
+    sql = sql.replace("{support.aggiudicazioni.clean}", agg)
+
+    cur = con.execute(sql)
+    colonne = [c[0] for c in cur.description]
+    righe = {r[colonne.index("anno")]: dict(zip(colonne, r)) for r in cur.fetchall()}
+
+    assert righe[2021]["ribasso_medio"] == 15.0
+    assert righe[2021]["flag_ribasso_confrontabile"] is True
+    assert righe[2025]["ribasso_medio"] is None
+    assert righe[2025]["flag_ribasso_confrontabile"] is False
+
+
+@pytest.mark.regression
+def test_mart_competitivita_aggrega_per_cig_prima_del_join(tmp_path: Path) -> None:
+    con = duckdb.connect()
+    bandi = _scrivi(
+        con,
+        tmp_path / "bandi" / "b.parquet",
+        """
+        SELECT * FROM (VALUES
+            ('CIG_M', 2021, 'Lazio', 'Lavori', 100.0, 'AGGIUDICATA', FALSE, 'ATTIVO'),
+            ('CIG_I', 2021, 'Lazio', 'Lavori', 200.0, 'AGGIUDICATA', FALSE, 'ATTIVO'),
+            ('CIG_L', 2022, 'Lazio', 'Lavori', 300.0, 'AGGIUDICATA', FALSE, 'ATTIVO'),
+            ('CIG_N', 2025, 'Lazio', 'Lavori', 400.0, 'AGGIUDICATA', FALSE, 'ATTIVO')
+        ) AS t(cig, anno_pubblicazione, sezione_regionale, oggetto_principale_contratto,
+               importo_lotto, esito, flag_importo_sospetto, stato)
+        """,
+    )
+    agg = _scrivi(
+        con,
+        tmp_path / "agg" / "a.parquet",
+        """
+        SELECT * FROM (VALUES
+            ('CIG_M', 2, 50.0, 10.0, DATE '2021-06-01'),
+            ('CIG_M', 4, 60.0, 30.0, DATE '2022-06-01'),
+            ('CIG_M', 8, 40.0, 100.0, DATE '2022-07-01'),
+            ('CIG_I', 3, 100.0, 10.0, DATE '2021-06-01'),
+            ('CIG_I', 5, 100.0, 150.0, DATE '2022-06-01'),
+            ('CIG_L', 7, 200.0, 20.0, DATE '2024-06-01'),
+            ('CIG_N', 4, 300.0, 0.0, DATE '2025-02-01')
+        ) AS t(cig, num_imprese_offerenti, importo_aggiudicazione, ribasso_aggiudicazione,
+               data_aggiudicazione_definitiva)
+        """,
+    )
+    sql = (SQL_DIR / "mart_competitivita.sql").read_text(encoding="utf-8")
+    sql = sql.replace("{support.bandi_gara.clean}", bandi)
+    sql = sql.replace("{support.aggiudicazioni.clean}", agg)
+
+    cur = con.execute(sql)
+    colonne = [c[0] for c in cur.description]
+    righe = {
+        (r[colonne.index("anno")], r[colonne.index("regione")]): dict(zip(colonne, r))
+        for r in cur.fetchall()
+    }
+
+    r2021 = righe[(2021, "Lazio")]
+    assert r2021["n_bandi"] == 2, "2 CIG, non 5 righe dopo il join"
+    assert r2021["n_cig"] == 2
+    assert r2021["importo_totale"] == 300.0
+    assert r2021["importo_aggiudicati"] == 300.0
+    assert r2021["n_aggiudicati"] == 2
+    assert r2021["offerenti_medi"] == pytest.approx(4.3, abs=0.1), (
+        "media per CIG: M=(2+4+8)/3, I=(3+5)/2 -> 4.33"
+    )
+    assert r2021["ribasso_medio"] == pytest.approx(15.0), (
+        "CIG_M media validi (10,30)=20, CIG_I valido=10 -> media 15"
+    )
+    assert r2021["flag_ribasso_confrontabile"] is True
+
+    r2022 = righe[(2022, "Lazio")]
+    assert r2022["n_bandi"] == 1
+    assert r2022["importo_totale"] == 300.0
+    assert r2022["ribasso_medio"] is None, (
+        "bando 2022 ma aggiudicazione 2024: l'aggiudicazione non e' confrontabile"
+    )
+    assert r2022["flag_ribasso_confrontabile"] is True, (
+        "il flag segue l'anno bando, unita' del mart"
+    )
+
+    r2025 = righe[(2025, "Lazio")]
+    assert r2025["n_bandi"] == 1
+    assert r2025["importo_totale"] == 400.0
+    assert r2025["ribasso_medio"] is None
+    assert r2025["flag_ribasso_confrontabile"] is False

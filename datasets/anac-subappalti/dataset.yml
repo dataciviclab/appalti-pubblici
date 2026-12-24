@@ -3,6 +3,7 @@ schema_version: 1
 
 dataset:
   name: "anac_subappalti"
+  description: "Subappalti ANAC: per CIG, subappaltatore, categoria e CPV del subappalto."
   source_id: "anac"
   tags: [appalti, anac, subappalti]
   category: appalti
@@ -69,8 +70,9 @@ mart:
   validate:
     table_rules:
       mart_top_subappalti:
+        required_columns: [descrizione_categoria, descrizione_cpv, codice_fiscale, denominazione, ruolo, n_cig, n_subappalti, n_record]
+        primary_key: [descrizione_categoria, descrizione_cpv, codice_fiscale, denominazione, ruolo]
         min_rows: 1
-
 validation:
   fail_on_error: true
 

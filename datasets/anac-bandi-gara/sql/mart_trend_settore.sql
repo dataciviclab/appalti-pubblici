@@ -7,7 +7,7 @@ WITH settori_anno AS (
         sezione_regionale AS regione,
         oggetto_principale_contratto AS settore,
         COUNT(*) AS n_lotti,
-        ROUND(SUM(importo_lotto), 0) AS importo_totale
+        ROUND(SUM(importo_lotto) FILTER (WHERE importo_lotto >= 0), 0) AS importo_totale
     FROM clean_input
     WHERE stato = 'ATTIVO'
       AND NOT flag_importo_sospetto

@@ -76,14 +76,15 @@ mart:
   validate:
     table_rules:
       mart_natura:
-        primary_key:
-          - "natura_giuridica"
+        required_columns: [natura_giuridica, n_sa, n_attive, n_cessate, quota_pct]
+        primary_key: [natura_giuridica]
+        not_null: [natura_giuridica]
         min_rows: 3
       mart_territorio:
-        primary_key:
-          - "provincia"
+        required_columns: [provincia, n_sa, n_attive, n_comuni, quota_pct]
+        primary_key: [provincia]
+        not_null: [provincia]
         min_rows: 20
-
 validation:
   fail_on_error: true
 

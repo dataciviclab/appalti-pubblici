@@ -73,8 +73,9 @@ mart:
   validate:
     table_rules:
       mart_fonti:
+        required_columns: [cig, id_aggiudicazione, fonte_prevalente, n_fonti, fonte, importo]
+        not_null: [cig, fonte, importo]
         min_rows: 10
-
 duckdb:
   memory_limit: "5GB"
 
