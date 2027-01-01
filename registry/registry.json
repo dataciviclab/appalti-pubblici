@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "appalti-pubblici",
   "source_repo": "dataciviclab/appalti-pubblici",
-  "updated_at": "2026-12-20",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "appalti_pubblici/"
@@ -11,6 +11,7 @@
     {
       "slug": "anac_aggiudicatari",
       "name": "Anac Aggiudicatari",
+      "description": "Imprese e soggetti aggiudicatari delle gare ANAC: per CIG e aggiudicazione, ruolo (mandataria, mandante, consorziata, ...), denominazione e codice fiscale.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -23,7 +24,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 6455228
+        "2026": 6711830
       },
       "columns": [
         {
@@ -63,7 +64,7 @@
         "anac_aggiudicatari__mart_top_aggiudicatari"
       ],
       "last_run": {
-        "at": "2026-12-02T00:42:04.859804+00:00",
+        "at": "2027-01-01T14:09:44.230547+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -71,6 +72,7 @@
     {
       "slug": "anac_aggiudicazioni",
       "name": "Anac Aggiudicazioni",
+      "description": "Esiti e importi delle aggiudicazioni ANAC: data, esito, criterio, importo, ribasso, offerte e imprese. Dal 2024 l'importo coincide quasi sempre con la base d'asta: usare flag_importo_confrontabile (issue #40). Outlier (>= 1 mld) e importi non positivi sono flaggati ed esclusi dalle aggregazioni.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -83,7 +85,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 5786635
+        "2026": 5911588
       },
       "columns": [
         {
@@ -234,7 +236,7 @@
         "anac_aggiudicazioni__mart_dettaglio"
       ],
       "last_run": {
-        "at": "2026-12-02T00:44:06.088109+00:00",
+        "at": "2027-01-01T14:12:11.438315+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -242,6 +244,7 @@
     {
       "slug": "anac_avvio_contratto",
       "name": "Anac Avvio Contratto",
+      "description": "Avvio dell'esecuzione dei contratti ANAC: date di stipula, inizio effettiva e termine contrattuale per CIG e aggiudicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -256,7 +259,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2406857
+        "2026": 2471483
       },
       "columns": [
         {
@@ -320,7 +323,7 @@
         "anac_avvio_contratto__mart_avvio_contratto"
       ],
       "last_run": {
-        "at": "2026-12-02T00:46:39.955270+00:00",
+        "at": "2027-01-01T14:15:27.735556+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -328,6 +331,7 @@
     {
       "slug": "anac_bandi_gara",
       "name": "Anac Bandi Gara",
+      "description": "Bandi di gara e lotti pubblicati su ANAC (BandiCIG), 2007-2026: importi, stazione appaltante, procedura, esito, settore e flag PNRR; una riga per CIG e anno di pubblicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -675,7 +679,7 @@
         "anac_bandi_gara__mart_cig"
       ],
       "last_run": {
-        "at": "2026-12-20T11:33:35.680589+00:00",
+        "at": "2027-01-01T14:35:38.084328+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -683,6 +687,7 @@
     {
       "slug": "anac_collaudo",
       "name": "Anac Collaudo",
+      "description": "Collaudo dei lavori ANAC: esito, date di delibera e certificazione, riserve e contenzioso per CIG e aggiudicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -695,7 +700,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 730502
+        "2026": 739923
       },
       "columns": [
         {
@@ -764,7 +769,7 @@
         "anac_collaudo__mart_collaudo"
       ],
       "last_run": {
-        "at": "2026-12-02T01:07:30.716116+00:00",
+        "at": "2027-01-01T14:43:51.615323+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -871,7 +876,7 @@
         "anac_cross__mart_chi_paga"
       ],
       "last_run": {
-        "at": "2026-12-02T01:16:04.802880+00:00",
+        "at": "2027-01-01T14:54:40.369175+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -879,6 +884,7 @@
     {
       "slug": "anac_cup",
       "name": "Anac Cup",
+      "description": "Associazione CIG-CUP: per ogni CUP i CIG collegati, con il numero di CIG distinti.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -891,7 +897,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 7237211
+        "2026": 7331045
       },
       "columns": [
         {
@@ -911,7 +917,7 @@
         "anac_cup__mart_cup"
       ],
       "last_run": {
-        "at": "2026-12-02T01:07:51.430922+00:00",
+        "at": "2027-01-01T14:44:20.735605+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -919,6 +925,7 @@
     {
       "slug": "anac_fine_contratto",
       "name": "Anac Fine Contratto",
+      "description": "Conclusione e interruzione dei contratti ANAC: data di ultimazione effettiva, risoluzioni e interruzioni anticipate per CIG.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -933,7 +940,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 1293773
+        "2026": 1321465
       },
       "columns": [
         {
@@ -988,7 +995,7 @@
         "anac_fine_contratto__mart_motivi_fine"
       ],
       "last_run": {
-        "at": "2026-12-02T01:08:19.479686+00:00",
+        "at": "2027-01-01T14:44:53.598492+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1010,7 +1017,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2960932
+        "2026": 3016394
       },
       "columns": [
         {
@@ -1114,7 +1121,7 @@
         "anac_fonti_finanziamento__mart_fonti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:08:44.157372+00:00",
+        "at": "2027-01-01T14:45:26.789804+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1122,6 +1129,7 @@
     {
       "slug": "anac_partecipanti",
       "name": "Anac Partecipanti",
+      "description": "Imprese e operatori partecipanti alle gare ANAC: per CIG, ruolo, codice fiscale, denominazione e tipo soggetto.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -1134,7 +1142,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 9561800
+        "2026": 9770472
       },
       "columns": [
         {
@@ -1169,7 +1177,7 @@
         "anac_partecipanti__mart_top_partecipanti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:09:33.774642+00:00",
+        "at": "2027-01-01T14:46:31.777019+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1192,7 +1200,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 6933965
+        "2026": 7091867
       },
       "columns": [
         {
@@ -1262,7 +1270,7 @@
         "anac_quadro_economico__mart_eventi"
       ],
       "last_run": {
-        "at": "2026-12-02T01:12:06.880745+00:00",
+        "at": "2027-01-01T14:49:41.004306+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1270,6 +1278,7 @@
     {
       "slug": "anac_sospensioni",
       "name": "Anac Sospensioni",
+      "description": "Sospensioni dei lavori ANAC: date, durata, motivi e ripresa per CIG e aggiudicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -1284,7 +1293,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 249385
+        "2026": 251150
       },
       "columns": [
         {
@@ -1318,7 +1327,7 @@
         "anac_sospensioni__mart_sospensioni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:11.980666+00:00",
+        "at": "2027-01-01T14:52:15.254934+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1326,6 +1335,7 @@
     {
       "slug": "anac_stati_avanzamento",
       "name": "Anac Stati Avanzamento",
+      "description": "Stati di avanzamento dei lavori (SAL) ANAC: importi dei SAL, quote e flag di ritardo per CIG e aggiudicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -1414,7 +1424,7 @@
         "anac_stati_avanzamento__mart_cig_sal"
       ],
       "last_run": {
-        "at": "2026-12-20T11:41:23.620091+00:00",
+        "at": "2027-01-01T14:52:35.468859+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1535,7 +1545,7 @@
         "anac_stazioni_appaltanti__mart_territorio"
       ],
       "last_run": {
-        "at": "2026-12-02T01:15:08.760281+00:00",
+        "at": "2027-01-01T14:53:28.288519+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1543,6 +1553,7 @@
     {
       "slug": "anac_subappalti",
       "name": "Anac Subappalti",
+      "description": "Subappalti ANAC: per CIG, subappaltatore, categoria e CPV del subappalto.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -1555,7 +1566,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 373296
+        "2026": 377067
       },
       "columns": [
         {
@@ -1642,7 +1653,7 @@
         "anac_subappalti__mart_top_subappalti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:15:13.742459+00:00",
+        "at": "2027-01-01T14:53:33.702544+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1650,6 +1661,7 @@
     {
       "slug": "anac_varianti",
       "name": "Anac Varianti",
+      "description": "Varianti contrattuali ANAC: motivi, date di approvazione e proroghe per CIG e aggiudicazione.",
       "source_id": "anac",
       "tags": [
         "appalti",
@@ -1664,7 +1676,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 365945
+        "2026": 370980
       },
       "columns": [
         {
@@ -1713,7 +1725,7 @@
         "anac_varianti__mart_varianti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:15:46.366048+00:00",
+        "at": "2027-01-01T14:54:14.268884+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1725,34 +1737,59 @@
       "dataset": "anac_aggiudicatari",
       "table": "mart_top_aggiudicatari",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_fiscale",
+        "denominazione",
+        "tipo_soggetto",
+        "ruolo"
+      ]
     },
     {
       "slug": "anac_aggiudicazioni__mart_annuale",
       "dataset": "anac_aggiudicazioni",
       "table": "mart_annuale",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno_aggiudicazione",
+        "mese_aggiudicazione",
+        "esito",
+        "criterio_aggiudicazione",
+        "flag_subappalto",
+        "asta_elettronica",
+        "flag_importo_positivo"
+      ]
     },
     {
       "slug": "anac_aggiudicazioni__mart_dettaglio",
       "dataset": "anac_aggiudicazioni",
       "table": "mart_dettaglio",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cig",
+        "id_aggiudicazione"
+      ]
     },
     {
       "slug": "anac_avvio_contratto__mart_avvio_contratto",
       "dataset": "anac_avvio_contratto",
       "table": "mart_avvio_contratto",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_annuale",
       "dataset": "anac_bandi_gara",
       "table": "mart_annuale",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_cig",
@@ -1768,101 +1805,175 @@
       "slug": "anac_bandi_gara__mart_esiti_per_procedura",
       "dataset": "anac_bandi_gara",
       "table": "mart_esiti_per_procedura",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "settore",
+        "tipo_scelta_contraente",
+        "macro_esito"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_sa_profilo",
       "dataset": "anac_bandi_gara",
       "table": "mart_sa_profilo",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "cf_sa"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_top_stazioni",
       "dataset": "anac_bandi_gara",
       "table": "mart_top_stazioni",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "cf_amministrazione_appaltante",
+        "denominazione_amministrazione_appaltante",
+        "regione"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_trend_pnrr",
       "dataset": "anac_bandi_gara",
       "table": "mart_trend_pnrr",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno_pubblicazione",
+        "sezione_regionale",
+        "oggetto_principale_contratto",
+        "flag_pnrr"
+      ]
     },
     {
       "slug": "anac_bandi_gara__mart_trend_settore",
       "dataset": "anac_bandi_gara",
       "table": "mart_trend_settore",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "settore"
+      ]
     },
     {
       "slug": "anac_collaudo__mart_collaudo",
       "dataset": "anac_collaudo",
       "table": "mart_collaudo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "esito_collaudo"
+      ]
     },
     {
       "slug": "anac_cross__mart_chi_paga",
       "dataset": "anac_cross",
       "table": "mart_chi_paga",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "settore",
+        "natura_sa"
+      ]
     },
     {
       "slug": "anac_cross__mart_collaudo_ritardo",
       "dataset": "anac_cross",
       "table": "mart_collaudo_ritardo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "settore"
+      ]
     },
     {
       "slug": "anac_cross__mart_competitivita",
       "dataset": "anac_cross",
       "table": "mart_competitivita",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "anac_cross__mart_esecuzione",
       "dataset": "anac_cross",
       "table": "mart_esecuzione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "regione",
+        "settore"
+      ]
     },
     {
       "slug": "anac_cross__mart_imprese",
       "dataset": "anac_cross",
       "table": "mart_imprese",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cf"
+      ]
     },
     {
       "slug": "anac_cross__mart_panoramica",
       "dataset": "anac_cross",
       "table": "mart_panoramica",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "settore",
+        "regione"
+      ]
     },
     {
       "slug": "anac_cross__mart_ritardi_contratto",
       "dataset": "anac_cross",
       "table": "mart_ritardi_contratto",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cf_sa",
+        "sa",
+        "regione",
+        "settore"
+      ]
     },
     {
       "slug": "anac_cross__mart_ritardi_per_sa",
       "dataset": "anac_cross",
       "table": "mart_ritardi_per_sa",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "sa",
+        "settore",
+        "regione"
+      ]
     },
     {
       "slug": "anac_cross__mart_sforamento",
       "dataset": "anac_cross",
       "table": "mart_sforamento",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cig",
+        "id_aggiudicazione"
+      ]
     },
     {
       "slug": "anac_cup__mart_cup",
@@ -1879,14 +1990,21 @@
       "dataset": "anac_fine_contratto",
       "table": "mart_fine_contratto",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "anac_fine_contratto__mart_motivi_fine",
       "dataset": "anac_fine_contratto",
       "table": "mart_motivi_fine",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "tipo",
+        "motivo"
+      ]
     },
     {
       "slug": "anac_fonti_finanziamento__mart_fonti",
@@ -1900,7 +2018,13 @@
       "dataset": "anac_partecipanti",
       "table": "mart_top_partecipanti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_fiscale",
+        "denominazione",
+        "tipo_soggetto",
+        "ruolo"
+      ]
     },
     {
       "slug": "anac_quadro_economico__mart_cig",
@@ -1928,7 +2052,11 @@
       "dataset": "anac_sospensioni",
       "table": "mart_sospensioni",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "descrizione_motivo"
+      ]
     },
     {
       "slug": "anac_stati_avanzamento__mart_cig_sal",
@@ -1947,7 +2075,11 @@
       "dataset": "anac_stati_avanzamento",
       "table": "mart_sal",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "flag_ritardo"
+      ]
     },
     {
       "slug": "anac_stazioni_appaltanti__mart_natura",
@@ -1974,219 +2106,34 @@
       "dataset": "anac_subappalti",
       "table": "mart_top_subappalti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "descrizione_categoria",
+        "descrizione_cpv",
+        "codice_fiscale",
+        "denominazione",
+        "ruolo"
+      ]
     },
     {
       "slug": "anac_varianti__mart_varianti",
       "dataset": "anac_varianti",
       "table": "mart_varianti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "motivo_variante"
+      ]
     }
   ],
   "checks": [
-    {
-      "id": "anac_aggiudicatari",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_aggiudicazioni",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_avvio_contratto",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_bandi_gara",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_collaudo",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_cup",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_fine_contratto",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_partecipanti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_sospensioni",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_stati_avanzamento",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_subappalti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_varianti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unità di analisi",
-      "rule": "missing_description"
-    },
-    {
-      "id": "anac_aggiudicatari",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_top_aggiudicatari",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_aggiudicazioni",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_dettaglio",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_avvio_contratto",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_avvio_contratto",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_bandi_gara",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_collaudo",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_collaudo",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_cross",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_panoramica, mart_imprese, mart_ritardi_per_sa, mart_competitivita, mart_esecuzione, mart_ritardi_contratto, mart_collaudo_ritardo, mart_sforamento, mart_chi_paga",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_cup",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_cup",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_fine_contratto",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_fine_contratto, mart_motivi_fine",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
     {
       "id": "anac_fonti_finanziamento",
       "status": "warn",
       "detail": "mart senza required_columns/primary_key: mart_fonti",
       "action": "completare mart.validate.table_rules per ogni tabella pubblica",
       "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_partecipanti",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_top_partecipanti",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_quadro_economico",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_cig, mart_eventi",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_sospensioni",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_sospensioni",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_stati_avanzamento",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_sal, mart_cig_sal",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_stazioni_appaltanti",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_natura, mart_territorio",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_subappalti",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_top_subappalti",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_varianti",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_varianti",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "anac_cross",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
     },
     {
       "id": "anac_fonti_finanziamento",
